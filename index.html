@@ -1190,6 +1190,17 @@ html[data-theme="dark"] #chat{ background:var(--bg) }
 .seg button{ border-radius:3px; font-family:var(--f-mono); font-size:9px; letter-spacing:.12em;
   text-transform:uppercase }
 .seg button.on{ background:var(--accent); color:#fff; box-shadow:none }
+#lang-sel{ width:100%; height:32px; border:var(--hair) solid var(--line2); border-radius:var(--r1);
+  background:var(--panel); color:var(--ink); font:inherit; font-size:12.5px; padding:0 8px }
+#lang-sel:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--glow) }
+#trans-bar{ display:none; align-items:center; gap:8px; padding:6px var(--u3);
+  background:var(--panel2); border-bottom:var(--hair) solid var(--line);
+  font-family:var(--f-mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim) }
+#trans-bar.on{ display:flex }
+#trans-bar b{ color:var(--accent-ink); font-weight:600 }
+#trans-bar button{ margin-left:auto; font-family:var(--f-mono); font-size:9px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--dim); border-bottom:1px solid transparent }
+#trans-bar button:hover{ color:var(--accent); border-bottom-color:var(--accent-lo) }
 #settings .krow{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase }
 #settings h4, #calendar h4{ font-size:8.5px; letter-spacing:.22em; color:var(--accent-ink) }
 
@@ -1294,7 +1305,11 @@ header.top::after{ background:linear-gradient(90deg,transparent,var(--accent) 24
   opacity:.85 }
 #sigil{ color:#dfbe66 }
 #logo{ filter:drop-shadow(0 0 10px rgba(169,125,16,.4)) }
-.realm.active{ background:rgba(109,40,217,.22); box-shadow:inset 0 0 0 1px rgba(223,190,102,.32) }
+.realm.active{ color:#ffffff !important; background:#5b21b6;
+  box-shadow:inset 0 0 0 1px rgba(223,190,102,.45), 0 2px 10px rgba(0,0,0,.35) }
+.realm.active em{ color:#f3ecff }
+.realm.active svg{ color:#ffffff }
+html[data-theme="dark"] .realm.active{ color:#ffffff !important; background:#6d28d9 }
 .realm.active::before{ background:linear-gradient(180deg,var(--gold-lo),var(--accent-lo));
   box-shadow:0 0 12px rgba(223,190,102,.8) }
 #railmark{ color:#4a3866 }
@@ -1303,7 +1318,11 @@ header.top::after{ background:linear-gradient(90deg,transparent,var(--accent) 24
 #count{ color:var(--gold-hi); border-color:var(--line2) }
 #groups summary{ color:var(--accent-ink) }
 #groups summary .n{ color:var(--gold-hi) }
-.sub.active{ background:linear-gradient(90deg,rgba(91,33,182,.10),transparent) }
+.sub.active{ color:#ffffff; font-weight:600;
+  background:linear-gradient(90deg,var(--accent),rgba(91,33,182,.82)) }
+.sub.active::before{ background:var(--gold-lo) }
+html[data-theme="dark"] .sub.active{ color:#ffffff;
+  background:linear-gradient(90deg,#6d28d9,rgba(109,40,217,.7)) }
 .sub.active::before{ background:linear-gradient(180deg,var(--accent),var(--gold)) }
 
 /* answers: a purple-to-gold spine, gold section rules, gold emphasis */
@@ -1372,6 +1391,7 @@ footer.bot{ color:var(--gold-hi) }
     <span class="rail-sp"></span>
     <span id="railmark" aria-hidden="true">AME CHURCH</span>
   </nav>
+    <div id="trans-bar"><span>Language</span><b id="trans-lang"></b><button id="trans-off">English</button></div>
 
   <!-- command bar -->
   <header class="top">
@@ -1526,6 +1546,13 @@ footer.bot{ color:var(--gold-hi) }
   <div class="seg" data-pref="read">
     <button data-v="normal">Normal</button><button data-v="large">Large</button><button data-v="xl">XL</button>
   </div>
+  <h4>Language</h4>
+  <select id="lang-sel" aria-label="Language"></select>
+  <div id="lang-note" class="krow" style="display:block;text-transform:none;letter-spacing:.02em;
+       font-family:var(--f-ui);font-size:11px;color:var(--faint);line-height:1.5;padding-top:6px">
+    Answers, prayers and devotionals come back in this language, and the interface follows.
+  </div>
+
   <h4>Shortcuts</h4>
   <div class="krow"><span>Search everything</span><kbd>⌘K</kbd></div>
   <div class="krow"><span>Passage pane</span><kbd>⌘\</kbd></div>
@@ -1627,7 +1654,8 @@ const REALM_SYS = {
   ministry: ' The console is in the Ministry section: the connectional organizations, Christian education, missions, pastoral care, justice ministry and church growth. Be practical and encouraging — how a ministry is actually organised and run — and always offer a first step someone could take this week.',
   life: ' The console is in the Life section: following Christ through ordinary days, character, hard seasons, family, society and the hardest questions people ask. Be pastoral and unhurried here. Take doubt seriously and gently, and let the reader feel loved rather than assessed.',
 };
-const subjectSys = s => BASE_SYS + (REALM_SYS[s ? s.realm : S.realm]||'') + (s ? ' The user has selected the subject "'+s.name+'" (category: '+s.cat+'). Anchor your answers in this subject unless the user clearly asks to go beyond it, and volunteer connections beyond it where they illuminate it.' : '');
+const subjectSys = s => BASE_SYS + (REALM_SYS[s ? s.realm : S.realm]||'') +
+  (typeof langDirective==='function' ? langDirective() : '') + (s ? ' The user has selected the subject "'+s.name+'" (category: '+s.cat+'). Anchor your answers in this subject unless the user clearly asks to go beyond it, and volunteer connections beyond it where they illuminate it.' : '');
 
 /* ---------- state ---------- */
 const TABS = REALMS.map(r=>({ id:r.id, label:r.label }));
@@ -2292,7 +2320,8 @@ async function runRite(){
     ' for the subject: '+riteTopic()+'.\n\nConversation so far:\n'+convoExcerpt();
   try{
     const acc=await streamComplete(
-      RITE_SYS[kind], [{role:'user',content:prompt}], R.ctrl.signal,
+      RITE_SYS[kind] + (typeof langDirective==='function' ? langDirective() : ''),
+      [{role:'user',content:prompt}], R.ctrl.signal,
       a=>{ riteCol.innerHTML=md(a); },
       n=>{ riteCol.innerHTML='<p style="text-align:center"><em>Reconnecting… ('+n+' of '+MAX_RETRIES+')</em></p>'; }
     );
@@ -2446,7 +2475,13 @@ async function showSource(ref){
 }
 srcBody.addEventListener('click', e=>{
   const v=e.target.closest('[data-ver]');
-  if(v){ SEF.version=v.dataset.ver; if(curRef) showSource(curRef); return; }
+  if(v){
+    SEF.version=v.dataset.ver;
+    srcTab='text';                                   /* go straight back to the passage */
+    $$('#src-tabs button').forEach(x=>x.classList.toggle('on', x.dataset.stab==='text'));
+    if(curRef) showSource(curRef);
+    return;
+  }
   const b=e.target.closest('[data-go]'); if(b) showSource(b.dataset.go);
 });
 $('#src-form').addEventListener('submit', e=>{ e.preventDefault();
@@ -2499,6 +2534,40 @@ const LIB = {
 };
 LIB.load();
 
+/* A shelf that isn't empty on the first visit: passages an AME member
+   actually reaches for. Seeded once, then it's yours to change. */
+const SEED_PASSAGES = [
+  ['Psalm 23',            'The Lord is my shepherd'],
+  ['Psalm 27',            'The Lord is my light and my salvation'],
+  ['Psalm 121',           'I will lift up my eyes'],
+  ['Isaiah 40:28-31',     'They shall mount up with wings'],
+  ['Isaiah 61:1-3',       'The Spirit of the Lord is upon me'],
+  ['Micah 6:8',           'Do justly, love mercy, walk humbly'],
+  ['Matthew 5:1-12',      'The Beatitudes'],
+  ['Matthew 6:9-13',      'The Lord’s Prayer'],
+  ['Matthew 25:31-46',    'As you did it to one of the least'],
+  ['Matthew 28:18-20',    'The Great Commission'],
+  ['Luke 4:16-21',        'He has anointed me to preach good news'],
+  ['John 3:16',           'For God so loved the world'],
+  ['John 14:1-6',         'Let not your heart be troubled'],
+  ['Acts 2:1-21',         'Pentecost'],
+  ['Romans 8:28-39',      'Nothing shall separate us'],
+  ['Romans 12:1-2',       'A living sacrifice'],
+  ['1 Corinthians 13',    'The greatest of these is love'],
+  ['Galatians 5:22-23',   'The fruit of the Spirit'],
+  ['Ephesians 2:8-10',    'By grace you have been saved'],
+  ['Philippians 4:4-9',   'Rejoice in the Lord always'],
+  ['Hebrews 11:1-3',      'Faith is the substance of things hoped for'],
+  ['James 2:14-17',       'Faith without works'],
+  ['Revelation 21:1-5',   'A new heaven and a new earth'],
+];
+if(!LIB.data.seeded){
+  LIB.data.sources = SEED_PASSAGES.map(([ref,note],i)=>({ ref, note, at:Date.now()-i*1000, seed:true }))
+    .concat(LIB.data.sources||[]);
+  LIB.data.seeded = true;
+  LIB.save();
+}
+
 let libTab='threads';
 const libBody=$('#lib-body');
 function openLib(tab){ if(tab) libTab=tab; $('#library').classList.add('open');
@@ -2518,17 +2587,21 @@ function fmtAgo(ts){
 function renderLib(){
   if(!$('#library').classList.contains('open')) return;
   const d=LIB.data;
+  const blurb = txt => '<p style="font-size:11.5px;color:var(--faint);line-height:1.6;margin:0 0 12px">'+txt+'</p>';
   if(libTab==='threads'){
-    libBody.innerHTML = d.threads.length ? d.threads.map((t,i)=>
+    libBody.innerHTML = blurb('Every conversation you have is saved here automatically. Tap one to pick it back up. Nothing leaves this browser.') +
+      (d.threads.length ? d.threads.map((t,i)=>
       '<div class="lib-item clickable" data-open="'+i+'"><button class="x" data-del="threads:'+i+'" aria-label="Delete">×</button>'+
       '<h5>'+esc(t.title)+'</h5><p>'+esc(t.preview)+'</p>'+
       '<div class="meta">'+t.n+' messages · '+fmtAgo(t.at)+'</div></div>').join('')
-      : '<div class="lib-empty">Conversations you have are saved here automatically.<br>They stay in this browser only.</div>';
+      : '<div class="lib-empty">Ask the Guide something and it will appear here.</div>');
   } else if(libTab==='sources'){
-    libBody.innerHTML = d.sources.length ? d.sources.map((s,i)=>
+    libBody.innerHTML = blurb('Scripture you can open in one tap. We have started you off with passages an AME member reaches for often — tap any one to read it in the passage pane. Press ★ on any passage you open to add your own, and × to remove one.') +
+      (d.sources.length ? d.sources.map((s,i)=>
       '<div class="lib-item clickable" data-src="'+esc(s.ref)+'"><button class="x" data-del="sources:'+i+'" aria-label="Delete">×</button>'+
-      '<h5>'+esc(s.ref)+'</h5><div class="meta">saved '+fmtAgo(s.at)+'</div></div>').join('')
-      : '<div class="lib-empty">Open a text in the source pane and press ★ to keep it here.</div>';
+      '<h5>'+esc(s.ref)+'</h5>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+
+      '<div class="meta">'+(s.seed?'suggested':'saved '+fmtAgo(s.at))+'</div></div>').join('')
+      : '<div class="lib-empty">Open a passage and press ★ to keep it here.</div>');
   } else if(libTab==='notes'){
     const k = S.active===null ? ('realm:'+S.realm) : String(S.active);
     const label = S.active===null ? TABS.find(r=>r.id===S.realm).label : SUBJECTS[S.active].name;
@@ -2546,7 +2619,10 @@ function renderLib(){
     $('#note-save').addEventListener('click', ()=>{ LIB.note(k, $('#lib-note').value); toast('Note saved'); });
   } else {
     libBody.innerHTML =
+      blurb('A seven-day plan for whatever you are studying — a passage, a portion of the Discipline, a hymn, a practice. Tick each day as you go; your progress is kept here.') +
       '<div class="lib-actions"><button class="btn primary" id="plan-new">Build a study plan</button></div>' +
+      '<div id="plan-status" class="meta" style="font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;'+
+      'text-transform:uppercase;color:var(--dim);margin:-8px 0 14px;min-height:12px"></div>' +
       (d.plans.length ? d.plans.map((p,i)=>
         '<div class="lib-item"><button class="x" data-del="plans:'+i+'" aria-label="Delete">×</button>'+
         '<h5>'+esc(p.title)+'</h5>'+
@@ -2578,18 +2654,46 @@ libBody.addEventListener('change', e=>{
 async function buildPlan(){
   const s=S.active===null?null:SUBJECTS[S.active];
   const topic=s?s.name:REALM_TOPIC[S.realm];
-  const btn=$('#plan-new'); if(btn){ btn.textContent='Building…'; btn.disabled=true; }
+  const btn=$('#plan-new');
+  const say=(msg,bad)=>{ const el=$('#plan-status');
+    if(el){ el.textContent=msg; el.style.color=bad?'#b3261e':'var(--dim)'; } };
+  if(btn){ btn.textContent='Building…'; btn.disabled=true; }
+  say('Asking for a seven-day plan on “'+topic+'”…');
   try{
-    const sys='You design study plans for members of the African Methodist Episcopal Church. Output ONLY a numbered list of 7 lines, one per day. '+
-      'Each line: a concrete task of 15–25 minutes — a Scripture passage to read, a portion of the Book of Discipline or the Articles of Religion to study, a hymn to sit with, or a practice to try — naming the exact source where relevant. '+
-      'No preamble, no headings, no commentary.';
-    const r=await streamOnce(sys,[{role:'user',content:'A seven-day plan for learning: '+topic}],
-      new AbortController().signal, ()=>{}, 900, false);
-    const steps=r.text.split('\n').map(l=>l.replace(/^\s*\d+[.)]\s*/,'').trim())
-      .filter(l=>l.length>3).slice(0,7).map(t=>({text:t, done:false}));
-    if(steps.length) LIB.addPlan({ title:topic, steps, at:Date.now() });
-    else toast('Could not build a plan — try again');
-  }catch(err){ toast('Could not build a plan'); }
+    if(!S.proxy) throw new Error('The guide is offline — the site needs its backend deployed.');
+    const sys='You design seven-day study plans for members of the African Methodist Episcopal Church. '+
+      'Output ONLY seven numbered lines, one per day, nothing else — no title, no preamble, no closing. '+
+      'Each line is one concrete task of 15–25 minutes: a Scripture passage to read (give book, chapter and verses), '+
+      'a portion of the Book of Discipline or the Articles of Religion to study, a hymn from the AME Hymnal to sit with, '+
+      'or a practice to try. Name the exact source. Keep each line under 30 words.';
+    const r=await streamOnce(sys,
+      [{role:'user',content:'Build the seven-day plan for: '+topic}],
+      new AbortController().signal, ()=>{}, 1200, false);
+
+    /* tolerate "1.", "1)", "Day 1:", bullets, bold, and stray blank lines */
+    const steps = (r.text||'')
+      .split('\n')
+      .map(l => l.replace(/^\s*[-*•]\s*/,'')
+                 .replace(/^\s*\**\s*(?:day\s*)?\d{1,2}\s*[.):\-]\s*/i,'')
+                 .replace(/\*\*/g,'')
+                 .trim())
+      .filter(l => l.length > 8 && !/^#{1,3}\s/.test(l))
+      .slice(0,7)
+      .map(t => ({ text:t, done:false }));
+
+    if(steps.length >= 3){
+      LIB.addPlan({ title:topic, steps, at:Date.now() });
+      toast('Plan added — '+steps.length+' days');
+    } else {
+      say('The reply didn’t come back as a list. Try once more.', true);
+      if(btn){ btn.textContent='Build a study plan'; btn.disabled=false; }
+      return;
+    }
+  }catch(err){
+    say(err.message || 'Could not build a plan — try again.', true);
+    if(btn){ btn.textContent='Build a study plan'; btn.disabled=false; }
+    return;
+  }
   renderLib();
 }
 
@@ -2674,6 +2778,28 @@ function seasonOn(now){
      is named for Pentecost rather than "Ordinary Time". */
   return ['Season after Pentecost','#2f7d4f'];
 }
+/* A verse for each day of the year — deterministic, so everyone opening the
+   site on the same day gets the same passage, and it needs no network. */
+const DAILY_VERSES = ['Psalm 23','Psalm 27:1','Psalm 34:8','Psalm 46:1','Psalm 51:10','Psalm 91:1-2',
+ 'Psalm 100','Psalm 103:1-5','Psalm 121','Psalm 130','Psalm 139:1-14','Proverbs 3:5-6','Isaiah 6:8',
+ 'Isaiah 40:28-31','Isaiah 41:10','Isaiah 43:1-3','Isaiah 61:1-3','Jeremiah 29:11','Lamentations 3:22-24',
+ 'Micah 6:8','Habakkuk 2:2-4','Matthew 5:1-12','Matthew 6:25-34','Matthew 11:28-30','Matthew 22:37-39',
+ 'Matthew 25:34-40','Matthew 28:18-20','Mark 10:42-45','Luke 4:16-21','Luke 6:27-36','Luke 15:11-24',
+ 'John 1:1-5','John 3:16-17','John 8:31-32','John 13:34-35','John 14:1-6','John 15:1-11','Acts 1:8',
+ 'Acts 2:1-4','Acts 17:26-28','Romans 5:1-5','Romans 8:1-2','Romans 8:28-39','Romans 12:1-2',
+ 'Romans 12:9-21','1 Corinthians 12:12-27','1 Corinthians 13','2 Corinthians 4:7-10','2 Corinthians 5:17-20',
+ 'Galatians 3:26-29','Galatians 5:22-26','Galatians 6:9','Ephesians 2:8-10','Ephesians 3:14-21',
+ 'Ephesians 4:1-6','Ephesians 6:10-18','Philippians 2:1-11','Philippians 4:4-9','Philippians 4:11-13',
+ 'Colossians 3:12-17','1 Thessalonians 5:16-18','2 Timothy 1:7','Hebrews 4:14-16','Hebrews 11:1-3',
+ 'Hebrews 12:1-2','James 1:2-5','James 1:22-25','James 2:14-17','1 Peter 2:9-10','1 Peter 5:6-7',
+ '1 John 1:5-9','1 John 4:7-12','Revelation 21:1-5'];
+function verseForToday(){
+  const now=new Date();
+  const start=Date.UTC(now.getFullYear(),0,0);
+  const day=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5);
+  return DAILY_VERSES[day % DAILY_VERSES.length];
+}
+
 function loadCalendar(){
   try{
     const now=new Date();
@@ -2686,14 +2812,26 @@ function loadCalendar(){
     CAL.data={ season, today: today?today[0]:null, upcoming,
       dateLabel: now.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'}) };
     $('#cal-chip').hidden=false;
-    $('#cal-chip-text').innerHTML='<b>'+esc(season)+'</b>'+(today?' · '+esc(today[0]):'');
+    const chipNext = upcoming[0] ? upcoming[0][0] : '';
+    $('#cal-chip-text').innerHTML='<b>'+esc(season)+'</b>'+
+      (today ? ' · '+esc(today[0]) : (chipNext ? ' · next: '+esc(chipNext) : ''));
+    const verse=verseForToday();
+    CAL.data.verse=verse;
+    const nextUp=upcoming[0];
+    const daysTo = nextUp ? Math.round((nextUp[1]-todayUTC)/864e5) : null;
     let html='<div id="cal-heb">'+esc(season)+'<small>'+esc(CAL.data.dateLabel)+'</small></div>';
     if(today) html+='<h4>Today</h4><div class="cal-row"><span>'+esc(today[0])+'</span></div>';
+    html+='<h4>Scripture for today</h4>'+
+      '<button class="cal-act" id="cal-verse" style="text-align:left;border-top:none;padding-top:2px;'+
+      'font-family:var(--f-disp);font-size:15px;letter-spacing:0;text-transform:none;color:var(--accent-ink)">'+
+      esc(verse)+' →</button>';
     html+='<h4>Ahead</h4>'+upcoming.map(([n,d])=>
       '<div class="cal-row"><span>'+esc(n)+'</span><span>'+
       d.toLocaleDateString(undefined,{month:'short', day:'numeric', timeZone:'UTC'})+'</span></div>').join('');
     html+='<button class="cal-act" id="cal-ask">Ask about '+esc(today?today[0]:season)+'</button>';
     $('#calendar').innerHTML=html;
+    const vb=$('#cal-verse');
+    if(vb) vb.addEventListener('click', ()=>{ $('#calendar').classList.remove('open'); showSource(verse); });
     $('#cal-ask').addEventListener('click', ()=>{
       $('#calendar').classList.remove('open');
       send('Teach me about '+(today?today[0]:season)+' — its meaning, how the AME Church observes it, and one thing to carry into this week.');
@@ -2812,6 +2950,21 @@ addMsg = function(cls, text, subject){
     tools.appendChild(mk('Copy', b=>{ navigator.clipboard && navigator.clipboard.writeText(text).then(()=>{
       b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1200); }); }));
     tools.appendChild(mk('Listen', b=>speak(text,b)));
+    tools.appendChild(mk('Translate', async b=>{
+      const code=(PREF.d && PREF.d.lang) || 'en';
+      if(code==='en'){ toast('Choose a language in Display first'); return; }
+      if(b.dataset.done){ el.innerHTML=b.dataset.orig; el.appendChild(tools); b.dataset.done=''; b.textContent='Translate'; return; }
+      b.textContent='…';
+      try{
+        const r=await streamOnce('Translate the following into '+langName(code)+
+          '. Preserve markdown structure exactly. Keep Scripture references in English book form so they stay clickable. '+
+          'Return only the translation.',
+          [{role:'user',content:text}], new AbortController().signal, ()=>{}, 4000, false);
+        b.dataset.orig=el.innerHTML;
+        el.innerHTML=(subject?'<span class="subtag">'+subject+'</span>':'')+linkCitations(md(r.text));
+        el.appendChild(tools); b.dataset.done='1'; b.textContent='Original';
+      }catch(e){ b.textContent='Translate'; toast('Translation failed'); }
+    }));
     el.appendChild(tools);
   }
   return el;
@@ -2826,7 +2979,7 @@ addMsg = function(cls, text, subject){
 /* ---------- 1. Preferences ---------- */
 const PREF = {
   key:'ame.church.prefs',
-  d:{ theme:'auto', density:'comfortable', read:'normal', realm:null, subject:null },
+  d:{ theme:'auto', density:'comfortable', read:'normal', realm:null, subject:null, lang:'en' },
   load(){ try{ Object.assign(this.d, JSON.parse(localStorage.getItem(this.key)||'{}')); }catch(e){} },
   save(){ try{ localStorage.setItem(this.key, JSON.stringify(this.d)); }catch(e){} },
   apply(){
@@ -2865,6 +3018,8 @@ function homeHTML(){
   const lastThread=(LIB.data.threads||[])[0];
   const cards=[];
   if(par) cards.push({k:'The season', b:par, s:'Ask what this season asks of us', act:'season'});
+  if(CAL.data && CAL.data.verse) cards.push({k:'Scripture for today', b:CAL.data.verse,
+    s:'Read it in the passage pane', act:'verse'});
   if(CAL.data) cards.push({k:'Today', b:CAL.data.dateLabel||'', s:(CAL.data.upcoming[0]||['',''])[0]
     ? 'Next: '+CAL.data.upcoming[0][0] : 'Open the church calendar', act:'calendar'});
   if(lastThread && lastThread.key!==key()) cards.push({k:'Continue', b:lastThread.title,
@@ -2890,6 +3045,7 @@ function wireHome(){
   msgCol.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click', ()=>{
     const a=b.dataset.act;
     if(a==='season'){ send('What does '+(CAL.data.today||CAL.data.season)+' mean, and how does the AME Church keep it?'); }
+    else if(a==='verse') showSource(CAL.data.verse);
     else if(a==='calendar') $('#calendar').classList.add('open');
     else if(a==='resume'){ const t=LIB.data.threads[0]; chan(t.key).history=t.history.slice(); render(); }
     else if(a==='plan'){ openLib('plans'); setTimeout(buildPlan,150); }
@@ -3002,6 +3158,118 @@ addEventListener('keydown', e=>{
   try{ groups.classList.remove('swap'); }catch(e){}
   document.body.classList.add('boot');
   setTimeout(()=>document.body.classList.remove('boot'), 1800);
+})();
+
+
+/* ============================================================
+   LANGUAGE — the whole console in any language
+   Answers are asked for in the chosen language; the interface
+   chrome is translated once by the guide and cached locally.
+   ============================================================ */
+const LANGS = [
+  ['en','English'],['es','Español (Spanish)'],['fr','Français (French)'],['pt','Português (Portuguese)'],
+  ['ht','Kreyòl Ayisyen (Haitian Creole)'],['de','Deutsch (German)'],['it','Italiano (Italian)'],
+  ['nl','Nederlands (Dutch)'],['sw','Kiswahili (Swahili)'],['yo','Yorùbá'],['ig','Igbo'],['ha','Hausa'],
+  ['zu','isiZulu'],['xh','isiXhosa'],['st','Sesotho'],['tn','Setswana'],['sn','chiShona'],
+  ['am','አማርኛ (Amharic)'],['ar','العربية (Arabic)'],['he','עברית (Hebrew)'],['zh','中文 (Chinese)'],
+  ['ja','日本語 (Japanese)'],['ko','한국어 (Korean)'],['hi','हिन्दी (Hindi)'],['bn','বাংলা (Bengali)'],
+  ['ur','اردو (Urdu)'],['ta','தமிழ் (Tamil)'],['tl','Tagalog'],['id','Bahasa Indonesia'],
+  ['vi','Tiếng Việt (Vietnamese)'],['th','ไทย (Thai)'],['ru','Русский (Russian)'],['uk','Українська (Ukrainian)'],
+  ['pl','Polski (Polish)'],['ro','Română (Romanian)'],['el','Ελληνικά (Greek)'],['tr','Türkçe (Turkish)'],
+  ['fa','فارسی (Persian)'],['sm','Gagana Samoa'],['to','Lea Faka-Tonga'],['nv','Diné Bizaad (Navajo)'],
+];
+const RTL_LANGS = ['ar','he','ur','fa'];
+
+/* every piece of chrome worth translating, by selector */
+const UI_KEYS = [
+  ['#search','placeholder'], ['#prompt-in','placeholder'], ['#src-in','placeholder'],
+  ['#pal-in','placeholder'], ['#lib-note','placeholder'],
+  ['#send-btn','text'], ['#stop-btn','text'], ['#pray-btn','lastText'], ['#devo-btn','lastText'],
+  ['#src-head-label','text'], ['#pal-hint','text'],
+  ['#lib-tabs button[data-tab="threads"]','text'], ['#lib-tabs button[data-tab="sources"]','text'],
+  ['#lib-tabs button[data-tab="notes"]','text'], ['#lib-tabs button[data-tab="plans"]','text'],
+  ['#src-tabs button[data-stab="text"]','text'], ['#src-tabs button[data-stab="links"]','text'],
+  ['#src-tabs button[data-stab="about"]','text'],
+  ['#library header b','text'], ['#jump','lastText'],
+  ['.lvl[data-lvl="0"] b','text'], ['.lvl[data-lvl="0"] i','text'],
+  ['.lvl[data-lvl="1"] b','text'], ['.lvl[data-lvl="1"] i','text'],
+  ['.lvl[data-lvl="2"] b','text'], ['.lvl[data-lvl="2"] i','text'],
+  ['.lvl[data-lvl="3"] b','text'], ['.lvl[data-lvl="3"] i','text'],
+  ['#selact button[data-a="explain"]','text'], ['#selact button[data-a="deeper"]','text'],
+  ['#selact button[data-a="source"]','text'],
+];
+const UI_ORIGINALS = new Map();
+
+function captureUI(){
+  if(UI_ORIGINALS.size) return;
+  UI_KEYS.forEach(([sel,kind])=>{
+    document.querySelectorAll(sel).forEach(el=>{
+      const v = kind==='placeholder' ? el.placeholder
+              : kind==='lastText'   ? (el.lastChild && el.lastChild.nodeType===3 ? el.lastChild.nodeValue.trim() : el.textContent.trim())
+              : el.textContent.trim();
+      if(v) UI_ORIGINALS.set(el, { kind, text:v });
+    });
+  });
+}
+function applyUI(dict){
+  UI_ORIGINALS.forEach((o, el)=>{
+    const v = dict && dict[o.text] ? dict[o.text] : o.text;
+    if(o.kind==='placeholder') el.placeholder = v;
+    else if(o.kind==='lastText' && el.lastChild && el.lastChild.nodeType===3) el.lastChild.nodeValue = ' '+v;
+    else el.textContent = v;
+  });
+}
+function langName(code){ const f=LANGS.find(l=>l[0]===code); return f?f[1].replace(/\s*\(.*\)$/,''):code; }
+
+async function translateUI(code){
+  if(code==='en'){ applyUI(null); return; }
+  const cacheKey='ame.church.ui.'+code;
+  let dict=null;
+  try{ dict=JSON.parse(localStorage.getItem(cacheKey)||'null'); }catch(e){}
+  if(dict){ applyUI(dict); return; }
+  const strings=[...new Set([...UI_ORIGINALS.values()].map(o=>o.text))];
+  try{
+    const sys='You translate short interface labels for a church study app. '+
+      'Return ONLY a JSON object mapping each English string to its translation in '+langName(code)+'. '+
+      'Keep translations short enough for a button. No commentary, no code fence.';
+    const r=await streamOnce(sys,[{role:'user',content:JSON.stringify(strings)}],
+      new AbortController().signal, ()=>{}, 1600, false);
+    const raw=(r.text||'').replace(/^[^{]*/, '').replace(/[^}]*$/, '');
+    dict=JSON.parse(raw);
+    localStorage.setItem(cacheKey, JSON.stringify(dict));
+    applyUI(dict);
+  }catch(e){ /* if it fails the interface simply stays in English */ }
+}
+
+function setLanguage(code){
+  PREF.d.lang = code; PREF.save();
+  document.documentElement.lang = code;
+  document.documentElement.dir = RTL_LANGS.includes(code) ? 'rtl' : 'ltr';
+  const bar=$('#trans-bar');
+  if(code==='en'){ bar.classList.remove('on'); }
+  else { bar.classList.add('on'); $('#trans-lang').textContent = langName(code); }
+  captureUI();
+  translateUI(code);
+  const sel=$('#lang-sel'); if(sel && sel.value!==code) sel.value=code;
+}
+
+/* the guide answers in the chosen language */
+function langDirective(){
+  const c = (PREF.d && PREF.d.lang) || 'en';
+  if(c==='en') return '';
+  return ' IMPORTANT: Write your entire reply in '+langName(c)+
+    '. Keep Scripture references in standard English book form (for example “John 3:16”) so they remain clickable, '+
+    'but translate the quoted text and all of your own prose into '+langName(c)+'.';
+}
+
+(function initLanguage(){
+  const sel=$('#lang-sel');
+  sel.innerHTML=LANGS.map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('');
+  sel.value=(PREF.d && PREF.d.lang) || 'en';
+  sel.addEventListener('change', ()=>setLanguage(sel.value));
+  $('#trans-off').addEventListener('click', ()=>setLanguage('en'));
+  captureUI();
+  if(PREF.d && PREF.d.lang && PREF.d.lang!=='en') setLanguage(PREF.d.lang);
 })();
 </script>
 </body>
