@@ -1,0 +1,3008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>The AME Church — faith, history &amp; the Discipline</title>
+<link rel="canonical" href="https://DOMAIN/">
+
+<!-- ===== icons: vector first, then a full raster ladder ===== -->
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16"   href="/assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32"   href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48"   href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96"   href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="shortcut icon" href="/favicon.ico">
+
+<!-- iOS home screen -->
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/assets/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/assets/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/assets/apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-180x180.png">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="/assets/apple-touch-icon-precomposed.png">
+<meta name="apple-mobile-web-app-title" content="AME Church">
+
+<!-- Safari pinned tab · Windows tile -->
+<link rel="mask-icon" href="/assets/mask-icon.svg" color="#2f5fd0">
+<meta name="msapplication-TileColor" content="#2c1259">
+<meta name="msapplication-TileImage" content="/assets/mstile-144.png">
+<meta name="msapplication-config" content="/browserconfig.xml">
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#faf8fd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<!-- ===== link preview =====
+     ONE og:image only. Multiple og:image tags make iMessage, Instagram and
+     other scrapers pick unpredictably and often render the small variant. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AME Church">
+<meta property="og:title" content="The AME Church — faith, history &amp; the Discipline">
+<meta property="og:description" content="370+ subjects across faith, history, the Book of Discipline, worship, ministry and daily life — with a warm, learned guide.">
+<meta property="og:url" content="https://DOMAIN/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://DOMAIN/assets/og.png">
+<meta property="og:image:secure_url" content="https://DOMAIN/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The AME Church — faith, history and the Discipline">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AME Church — faith, history &amp; the Discipline">
+<meta name="twitter:description" content="370+ subjects across faith, history, the Book of Discipline, worship, ministry and daily life — with a warm, learned guide.">
+<meta name="twitter:image" content="https://DOMAIN/assets/og.png">
+<meta name="twitter:image:alt" content="The AME Church — faith, history and the Discipline">
+
+<!-- older scrapers / Pinterest / some chat clients -->
+<link rel="image_src" href="https://DOMAIN/assets/og.png">
+<meta itemprop="image" content="https://DOMAIN/assets/og.png">
+<meta name="description" content="A study console for the African Methodist Episcopal Church — 370+ subjects with a warm, faithful guide.">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"The AME Church",
+ "description":"A study console for the African Methodist Episcopal Church — faith, history, the Discipline, worship, ministry and daily life.",
+ "url":"https://DOMAIN/","applicationCategory":"EducationalApplication","operatingSystem":"Web"}
+</script>
+
+<style>
+/* ============================================================
+   THE AME CHURCH — faith, history & the Discipline
+   Rail · Index · Workspace   |   light instrument, dark rail
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root{
+  --u:8px; --u2:16px; --u3:24px; --u4:32px; --u6:48px;
+
+  --rail-w:68px;
+  --bar-h:56px;
+  --side-w:clamp(272px, 23vw, 340px);
+  --foot-h:26px;
+
+  --safe-t:env(safe-area-inset-top, 0px);
+  --safe-b:env(safe-area-inset-bottom, 0px);
+
+  --hair:1px; --r1:6px; --r2:10px; --r3:14px;
+
+  /* luminous white surfaces */
+  --bg:#fbfdfe; --panel:#ffffff; --panel2:#f8fafd; --panel3:#eff5fa;
+  --ink:#232b40; --dim:#6c7488; --faint:#6c7488;
+  --line:#edf1f8; --line2:#dde5f2;
+
+  /* frosted rail */
+  --rail:#eff6fb; --rail2:#fdfeff; --rail-ink:#646d80;
+
+  /* signal — lighter sapphire, soft gold */
+  --accent:#2f74c0; --accent-lo:#9cc3ea; --accent-hi:#1c4a80; --accent-ink:#255f9f;
+  --gold:#c39a44; --gold-lo:#e6cf95; --gold-hi:#7a5f1d;
+  --glow:rgba(47,116,192,.16); --glow-gold:rgba(195,154,68,.22);
+  --grad-violet:linear-gradient(135deg,#3c86ce 0%,#1f5695 100%);
+
+  --shadow-1:0 1px 2px rgba(35,43,64,.035);
+  --shadow-2:0 2px 8px rgba(35,43,64,.05), 0 16px 40px rgba(35,43,64,.06);
+  --shadow-lift:0 3px 14px rgba(47,116,192,.16), 0 18px 44px rgba(47,116,192,.10);
+
+  --f-ui:"Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-disp:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  --t1:clamp(13px, 1.5vh, 15px);
+  --t2:clamp(15px, 1.9vh, 18px);
+  --t3:clamp(19px, 2.4vh, 23px);
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --pulseT:18s;
+}
+
+/* ---------- 2. Shell ---------- */
+*{ box-sizing:border-box; margin:0; padding:0 }
+html,body{ height:100%; width:100%; max-width:100%; overflow:hidden; overscroll-behavior:none;
+  position:relative }
+body{ background:var(--bg); color:var(--ink); font-family:var(--f-ui); font-size:var(--t1);
+  line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  touch-action:manipulation }
+/* --vh is kept in sync with the *visual* viewport so the keyboard can't
+   push the composer off-screen or leave a dead strip behind it. */
+#app{ position:fixed; top:0; left:0; right:0; width:100%; max-width:100vw;
+  height:var(--vh, 100dvh); overflow:hidden; display:grid;
+  grid-template-columns:var(--rail-w) var(--side-w) 1fr;
+  grid-template-rows:calc(var(--bar-h) + var(--safe-t)) 1fr calc(var(--foot-h) + var(--safe-b)) }
+#app > *{ min-width:0; min-height:0 }
+#rail{ grid-column:1; grid-row:1 / -1 }
+header.top{ grid-column:2 / -1; grid-row:1; overflow:hidden }
+#side{ grid-column:2; grid-row:2 }
+#chat{ grid-column:3; grid-row:2; overflow:hidden }
+footer.bot{ grid-column:2 / -1; grid-row:3; overflow:hidden }
+::selection{ background:var(--accent); color:#fff }
+button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer;
+  appearance:none; -webkit-appearance:none; -webkit-tap-highlight-color:transparent }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px }
+[hidden]{ display:none !important }
+#bg{ position:fixed; inset:0; z-index:0; pointer-events:none }
+/* ethereal ground: broad, soft light blooming from above */
+body::before{ content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%),
+    radial-gradient(60% 46% at 14% 4%, rgba(156,195,234,.20), transparent 72%),
+    radial-gradient(52% 42% at 90% 10%, rgba(230,207,149,.20), transparent 72%),
+    radial-gradient(80% 60% at 50% 106%, rgba(47,116,192,.07), transparent 72%) }
+
+/* ---------- 3. Rail ---------- */
+#rail{ position:relative; z-index:20; display:flex; flex-direction:column; align-items:center;
+  gap:6px; padding:calc(var(--u) + var(--safe-t)) 0 calc(var(--u) + var(--safe-b));
+  background:linear-gradient(180deg,var(--rail2),var(--rail));
+  border-right:var(--hair) solid var(--line); color:var(--rail-ink);
+  box-shadow:1px 0 20px rgba(35,43,64,.03) }
+#rail::after{ content:""; position:absolute; top:0; bottom:0; right:0; width:1px;
+  background:linear-gradient(180deg,transparent,rgba(156,195,234,.9),rgba(230,207,149,.8),transparent) }
+#sigil{ width:44px; height:44px; display:grid; place-items:center; color:var(--accent); flex:none;
+  margin-bottom:var(--u) }
+#logo{ width:34px; height:34px; filter:drop-shadow(0 0 10px rgba(47,116,192,.35));
+  transition:filter .4s var(--ease) }
+#sigil:hover #logo{ filter:drop-shadow(0 0 16px rgba(47,116,192,.6)) }
+#logo g{ transform-box:fill-box; transform-origin:center }
+.g-hex{ animation:spin 64s linear infinite }
+.g-dash{ animation:spinr 22s linear infinite }
+.g-star{ animation:crossGlow 6s ease-in-out infinite }
+@keyframes crossGlow{ 0%,100%{ opacity:.88 } 50%{ opacity:1 } }
+.g-core{ animation:none }
+.g-orb{ animation:spin 8s linear infinite }
+.g-core{ animation:corepulse 3.4s ease-in-out infinite }
+@keyframes spin{ to{ transform:rotate(360deg) } }
+@keyframes spinr{ to{ transform:rotate(-360deg) } }
+@keyframes corepulse{ 0%,100%{ transform:scale(1); opacity:.6 } 50%{ transform:scale(1.6); opacity:1 } }
+#sigil:hover .g-star{ animation-duration:2.6s }
+
+#realms{ display:flex; flex-direction:column; gap:4px; width:100%; align-items:center }
+.realm{ position:relative; width:56px; padding:7px 2px 6px; border-radius:var(--r2);
+  display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--rail-ink);
+  transition:color .2s, background .2s var(--ease-soft), box-shadow .3s var(--ease) }
+.realm svg{ width:20px; height:20px; stroke-width:1.5; transition:transform .35s var(--ease) }
+.realm em{ font-style:normal; font-family:var(--f-mono); font-size:8.5px; letter-spacing:.09em;
+  text-transform:uppercase; opacity:.9; line-height:1 }
+@media (hover:hover){ .realm:hover{ color:var(--accent-hi); background:rgba(255,255,255,.9);
+    box-shadow:var(--shadow-1) }
+  .realm:hover svg{ transform:translateY(-1px) scale(1.06) } }
+.realm.active{ color:var(--accent-hi); background:#fff;
+  box-shadow:0 0 0 1px rgba(156,195,234,.7), 0 2px 12px rgba(47,116,192,.13) }
+.realm.active::before{ content:""; position:absolute; left:-5px; top:50%; transform:translateY(-50%);
+  width:3px; height:24px; border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--accent-lo),var(--gold-lo));
+  box-shadow:0 0 10px rgba(47,116,192,.6); animation:barIn .32s var(--ease) both }
+@keyframes barIn{ from{ opacity:0; height:6px } to{ opacity:1; height:24px } }
+.rail-sp{ flex:1 }
+#railmark{ font-family:var(--f-mono); font-size:8.5px; letter-spacing:.22em; color:#c2c9d8;
+  writing-mode:vertical-rl; transform:rotate(180deg) }
+
+/* ---------- 4. Command bar ---------- */
+header.top{ position:relative; z-index:15; display:flex; align-items:center; gap:var(--u2);
+  padding:var(--safe-t) var(--u3) 0; background:rgba(255,255,255,.9);
+  backdrop-filter:blur(16px) saturate(1.3); border-bottom:var(--hair) solid var(--line) }
+header.top::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(143,176,236,.5) 20%,rgba(201,154,46,.4) 55%,transparent);
+  opacity:.7 }
+.hbtn{ min-width:40px; min-height:40px; display:grid; place-items:center; color:var(--dim);
+  border:var(--hair) solid transparent; border-radius:var(--r1); transition:.2s }
+@media (hover:hover){ .hbtn:hover{ color:var(--accent); border-color:var(--line); background:var(--panel2) } }
+#menu-btn{ display:none }
+header.top .cmark{ width:26px; height:26px; color:var(--accent); flex:none;
+  filter:drop-shadow(0 0 6px var(--glow)) }
+header.top .cmark svg{ width:100%; height:100% }
+.ctitle{ min-width:0; flex:1 1 auto; display:flex; flex-direction:column;
+  justify-content:center; gap:2px; overflow:hidden }
+#subject-cat{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1 }
+#subject-name{ font-size:var(--t2); font-weight:650; letter-spacing:-.01em; line-height:1.15;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+header.top .sp{ flex:0 1 var(--u3); min-width:var(--u) }
+
+#rites{ display:flex; gap:var(--u); flex:0 1 auto; min-width:0 }
+.rite-btn{ position:relative; overflow:hidden; height:36px; padding:0 15px; display:flex;
+  align-items:center; justify-content:center; gap:7px; min-width:0; flex:0 1 auto;
+  border:var(--hair) solid var(--line);
+  border-radius:var(--r1); background:var(--panel); font-size:12.5px; font-weight:600;
+  letter-spacing:.02em; white-space:nowrap; box-shadow:var(--shadow-1);
+  transition:border-color .2s, box-shadow .3s var(--ease), transform .16s var(--ease), color .2s }
+.rite-btn svg{ width:16px; height:16px; flex:none; transition:transform .5s var(--ease) }
+.rite-btn.ritual{ color:var(--accent-ink) }
+.rite-btn.practice{ color:var(--gold-hi) }
+.rite-btn::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%);
+  transform:translateX(-120%) }
+@media (hover:hover){
+  .rite-btn:hover::after{ opacity:1; animation:sweep .85s var(--ease-soft) }
+  .rite-btn.ritual:hover{ border-color:var(--accent-lo); box-shadow:0 0 0 3px var(--glow) }
+  .rite-btn.practice:hover{ border-color:var(--gold-lo); box-shadow:0 0 0 3px var(--glow-gold) }
+  .rite-btn.ritual:hover svg{ transform:rotate(72deg) }
+  .rite-btn.practice:hover svg{ transform:scale(1.14) }
+}
+@keyframes sweep{ to{ transform:translateX(120%) } }
+.rite-btn:active{ transform:scale(.97) }
+
+/* ---------- 5. Index panel ---------- */
+#side{ position:relative; z-index:12; display:flex; flex-direction:column; min-height:0;
+  background:var(--panel); border-right:var(--hair) solid var(--line) }
+#side .tools{ height:44px; flex:none; padding:0 var(--u2); display:flex; gap:var(--u);
+  align-items:center; border-bottom:var(--hair) solid var(--line);
+  background:linear-gradient(180deg,#ffffff,var(--panel2)) }
+#side .tools .mag{ color:var(--faint); display:grid; place-items:center; flex:none }
+#search{ flex:1; min-width:0; height:30px; background:transparent; border:none; color:var(--ink);
+  font:inherit; font-size:max(16px,var(--t1)); padding:0 }
+#search::placeholder{ color:var(--faint) }
+#search:focus{ outline:none }
+#side .tools:focus-within{ box-shadow:inset 0 -2px 0 var(--accent) }
+#count{ font-family:var(--f-mono); font-size:10px; letter-spacing:.12em; color:var(--faint);
+  white-space:nowrap; padding:2px 7px; border-radius:999px; background:var(--panel3) }
+
+#groups{ flex:1; overflow-y:auto; overscroll-behavior:contain; padding-bottom:var(--u4);
+  scrollbar-width:thin; scrollbar-color:var(--line2) transparent }
+#groups::-webkit-scrollbar{ width:9px }
+#groups::-webkit-scrollbar-thumb{ background:var(--line2); border-radius:5px;
+  border:3px solid transparent; background-clip:content-box }
+#groups details{ border-bottom:var(--hair) solid var(--line) }
+#groups summary{ position:sticky; top:0; z-index:2; cursor:pointer; list-style:none; display:flex;
+  align-items:center; gap:9px; font-family:var(--f-mono); font-size:10px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--dim); padding:10px var(--u2); user-select:none;
+  background:rgba(252,253,255,.94); backdrop-filter:blur(8px);
+  border-bottom:var(--hair) solid transparent; transition:color .2s, background .2s }
+#groups summary::-webkit-details-marker{ display:none }
+@media (hover:hover){ #groups summary:hover{ color:var(--accent-ink); background:var(--panel3) } }
+#groups summary::before{ content:""; width:6px; height:6px; flex:none;
+  border-right:1.6px solid var(--accent-lo); border-bottom:1.6px solid var(--accent-lo);
+  transform:rotate(-45deg); transition:transform .28s var(--ease), border-color .2s }
+#groups details[open] summary{ color:var(--accent-hi); border-bottom-color:var(--line) }
+#groups details[open] summary::before{ transform:rotate(45deg); border-color:var(--accent) }
+#groups summary .n{ margin-left:auto; font-weight:600; color:var(--faint); letter-spacing:.06em }
+
+/* subjects as an index, not chips */
+.subs{ display:flex; flex-direction:column; padding:4px 0 8px }
+.sub{ position:relative; display:block; width:100%; text-align:left; padding:7px var(--u2) 7px 26px;
+  font-size:13px; line-height:1.35; color:var(--ink); min-height:32px; border:none; border-radius:0;
+  user-select:none; transition:background .16s, color .16s, padding-left .18s var(--ease) }
+.sub::before{ content:""; position:absolute; left:var(--u2); top:50%; width:4px; height:4px;
+  margin-top:-2px; border-radius:50%; background:var(--line2); transition:.2s }
+@media (pointer:coarse){ .sub{ min-height:40px; padding-top:10px; padding-bottom:10px } }
+@media (hover:hover){
+  .sub:hover{ background:var(--panel2); color:var(--accent-hi); padding-left:30px }
+  .sub:hover::before{ background:var(--accent-lo); box-shadow:0 0 8px var(--glow) }
+}
+.sub:active{ background:var(--panel3) }
+.sub.active{ background:linear-gradient(90deg,rgba(47,95,208,.10),rgba(47,95,208,.02));
+  color:var(--accent-ink); font-weight:600 }
+.sub.active::before{ left:0; top:0; bottom:0; width:3px; height:auto; margin:0; border-radius:0 2px 2px 0;
+  background:linear-gradient(180deg,var(--accent),var(--gold)); box-shadow:0 0 12px var(--glow) }
+.sub .dot{ display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--gold);
+  margin-left:7px; vertical-align:middle; box-shadow:0 0 6px var(--glow-gold) }
+
+#scrim{ position:fixed; inset:0; z-index:39; background:rgba(20,26,42,.38);
+  backdrop-filter:blur(2px); display:none }
+
+/* ---------- 6. Workspace ---------- */
+#chat{ position:relative; display:flex; flex-direction:column; min-height:0;
+  background:linear-gradient(180deg,#ffffff 0%,#fcfdff 45%,#f7fafd 100%) }
+#feed{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  position:relative; z-index:1; padding:var(--u3) var(--u3) var(--u4);
+  scrollbar-width:thin; scrollbar-color:var(--line2) transparent }
+#feed::-webkit-scrollbar{ width:10px }
+#feed::-webkit-scrollbar-thumb{ background:var(--line2); border-radius:5px;
+  border:3px solid transparent; background-clip:content-box }
+#feedfx{ position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  contain:strict }
+#feedfx .fx1, #feedfx .fx2{ position:absolute; inset:-40%;
+  background:repeating-radial-gradient(circle at 50% 40%, rgba(47,95,208,.5) 0 1px, transparent 1px 26px);
+  opacity:.055; animation:dilate var(--pulseT) linear infinite }
+#feedfx .fx2{ animation-delay:calc(var(--pulseT) / -2);
+  background:repeating-radial-gradient(circle at 50% 40%, rgba(201,154,46,.45) 0 1.5px, transparent 1.5px 40px) }
+@keyframes dilate{ 0%{ transform:scale(.68); opacity:0 } 18%{ opacity:.06 } 78%{ opacity:.038 } 100%{ transform:scale(1.28); opacity:0 } }
+#feedfx .fx3, #feedfx .fx4{ position:absolute; left:50%; top:40%; width:190vmin; height:190vmin;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:conic-gradient(from 0deg,
+    transparent 0 22deg, rgba(47,95,208,.09) 30deg, transparent 38deg 82deg,
+    rgba(201,154,46,.08) 90deg, transparent 98deg 142deg,
+    rgba(143,176,236,.08) 150deg, transparent 158deg 202deg,
+    rgba(47,95,208,.09) 210deg, transparent 218deg 262deg,
+    rgba(201,154,46,.08) 270deg, transparent 278deg 322deg,
+    rgba(143,176,236,.08) 330deg, transparent 338deg 360deg);
+  animation:spin 90s linear infinite }
+#feedfx .fx4{ width:150vmin; height:150vmin; animation:spinr 62s linear infinite;
+  background:conic-gradient(from 15deg,
+    transparent 0 40deg, rgba(230,196,106,.10) 48deg, transparent 56deg 130deg,
+    rgba(47,95,208,.07) 138deg, transparent 146deg 220deg,
+    rgba(230,196,106,.10) 228deg, transparent 236deg 310deg,
+    rgba(143,176,236,.07) 318deg, transparent 326deg 360deg) }
+#feedfx .halo{ position:absolute; left:50%; top:40%; width:120vmin; height:120vmin;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:radial-gradient(circle,
+    rgba(230,196,106,.15) 0 6%, transparent 16%,
+    transparent 30%, rgba(201,154,46,.10) 36%, transparent 43%,
+    transparent 52%, rgba(47,95,208,.09) 58%, transparent 65%);
+  animation:halo 12s ease-in-out infinite }
+@keyframes halo{ 0%,100%{ transform:translate(-50%,-50%) scale(.94); opacity:.85 }
+  50%{ transform:translate(-50%,-50%) scale(1.08); opacity:1 } }
+#feedfx .aur{ position:absolute; inset:-25%;
+  background:
+    radial-gradient(56% 46% at 28% 22%, rgba(230,207,149,.20), transparent 74%),
+    radial-gradient(58% 48% at 74% 66%, rgba(156,195,234,.20), transparent 74%),
+    radial-gradient(46% 40% at 58% 14%, rgba(255,255,255,.9), transparent 70%);
+  animation:aur 52s ease-in-out infinite alternate }
+@keyframes aur{ 0%{ transform:translate(-3%,-2%) scale(1) } 50%{ transform:translate(2%,3%) scale(1.08) }
+  100%{ transform:translate(-2%,2%) scale(1.02) } }
+#feedfx .stars{ position:absolute; inset:0 }
+#feedfx .stars span{ position:absolute; width:3px; height:3px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,250,236,1) 0 30%, rgba(230,196,106,.6) 60%, transparent 100%);
+  box-shadow:0 0 9px 2px rgba(195,154,68,.4); opacity:.13;
+  animation:twinkle var(--tw,9s) ease-in-out infinite; animation-delay:var(--twd,0s) }
+#feedfx .stars span.b{ background:radial-gradient(circle,#fff 0 30%, rgba(143,176,236,.7) 60%, transparent 100%);
+  box-shadow:0 0 8px 1px rgba(47,95,208,.35) }
+@keyframes twinkle{ 0%,100%{ opacity:.07; transform:scale(.8) } 50%{ opacity:.85; transform:scale(1.4) } }
+#chat::before{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:0;
+  overflow:hidden;
+  transition:opacity .5s var(--ease-soft);
+  background:radial-gradient(280px 280px at var(--mx,50%) var(--my,50%), rgba(156,195,234,.18), transparent 72%) }
+@media (hover:hover) and (pointer:fine){ #chat:hover::before{ opacity:1 } }
+
+#feed .col{ max-width:none; margin:0; display:flex; flex-direction:column; gap:var(--u2);
+  position:relative; z-index:1 }
+
+/* ---------- 7. Messages ---------- */
+.msg{ padding:var(--u2) var(--u3); font-size:var(--t1); line-height:1.68; border-radius:var(--r2);
+  background:var(--panel); border:var(--hair) solid var(--line); box-shadow:var(--shadow-1);
+  overflow-wrap:break-word; min-width:0; animation:riseIn .42s var(--ease) both }
+@keyframes riseIn{ from{ opacity:0; transform:translateY(10px) } to{ opacity:1; transform:none } }
+.msg.user{ align-self:flex-end; max-width:86%; color:#fff; border-color:transparent;
+  background:var(--grad-violet); box-shadow:var(--shadow-lift); font-size:var(--t1);
+  font-weight:500; line-height:1.55 }
+.msg.ai{ position:relative; align-self:stretch; max-width:100%; padding-left:calc(var(--u3) + 4px);
+  background:linear-gradient(180deg,#ffffff,#fcfdff) }
+.msg.ai::before{ content:""; position:absolute; left:0; top:10px; bottom:10px; width:3px;
+  border-radius:0 3px 3px 0; background:linear-gradient(180deg,var(--accent-lo),var(--accent) 45%,var(--gold-lo));
+  box-shadow:0 0 12px rgba(47,116,192,.28) }
+.msg.ai .copy{ position:absolute; top:8px; right:8px; font-family:var(--f-mono); font-size:9.5px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--faint);
+  border:var(--hair) solid var(--line); border-radius:var(--r1); padding:3px 9px;
+  background:var(--panel); opacity:0; transition:.2s }
+.msg.ai:hover .copy, .msg.ai .copy:focus-visible{ opacity:1 }
+.msg.ai .copy:hover{ color:var(--accent); border-color:var(--accent-lo) }
+@media (hover:none){ .msg.ai .copy{ opacity:.55 } }
+.msg.err{ align-self:center; color:#8f2130; border-color:#e9c9cf; background:#fdf4f5;
+  display:flex; gap:var(--u2); align-items:center; box-shadow:none }
+
+.msg h1,.msg h2,.msg h3{ font-family:var(--f-disp); line-height:1.25; margin:var(--u3) 0 var(--u);
+  font-weight:600; color:var(--accent-hi) }
+.msg h1:first-child,.msg h2:first-child,.msg h3:first-child{ margin-top:2px }
+.msg h1{ font-size:calc(var(--t2)*1.18) } .msg h2{ font-size:var(--t2) }
+.msg h3{ font-size:calc(var(--t1)*1.08) }
+.msg h2::after{ content:""; display:block; width:42px; height:1px; margin-top:6px;
+  background:linear-gradient(90deg,var(--gold),transparent) }
+.msg p{ margin:var(--u) 0 } .msg ul,.msg ol{ margin:var(--u) 0 var(--u) var(--u3) }
+.msg li{ margin:5px 0 } .msg li::marker{ color:var(--accent-lo) }
+.msg code{ font-family:var(--f-mono); font-size:.87em; background:var(--panel3); padding:1px 5px;
+  border-radius:4px; border:var(--hair) solid var(--line) }
+.msg pre{ background:var(--panel3); border:var(--hair) solid var(--line); border-radius:var(--r1);
+  padding:var(--u2); overflow-x:auto; margin:var(--u) 0 }
+.msg pre code{ border:none; background:none; padding:0 }
+.msg blockquote{ border-left:3px solid var(--gold-lo); padding:var(--u) var(--u2); color:#5f5335;
+  background:linear-gradient(90deg,rgba(230,196,106,.13),transparent); margin:var(--u2) 0;
+  border-radius:0 var(--r1) var(--r1) 0; font-family:var(--f-disp); font-size:var(--t2); line-height:1.62 }
+.msg.ai strong{ color:var(--accent-ink) }
+.msg hr{ border:none; height:1px; margin:var(--u2) 0;
+  background:linear-gradient(90deg,transparent,var(--line2),transparent) }
+.msg a{ color:var(--accent); text-underline-offset:2px }
+.msg .subtag{ font-family:var(--f-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold-hi); display:block; margin-bottom:6px }
+.typing{ display:inline-flex; gap:6px; align-items:center }
+.typing i{ width:6px; height:6px; border-radius:50%; background:var(--accent);
+  box-shadow:0 0 8px var(--glow); animation:tb 1.25s ease-in-out infinite }
+.typing i:nth-child(2){ animation-delay:.18s; background:var(--accent-lo) }
+.typing i:nth-child(3){ animation-delay:.36s; background:var(--gold) }
+@keyframes tb{ 0%,100%{ opacity:.25; transform:scale(.75) } 50%{ opacity:1; transform:scale(1.25) } }
+
+/* ---------- 8. Depth rail ---------- */
+#levels{ position:relative; z-index:2; flex:none; display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; padding:0; background:var(--line); border-top:var(--hair) solid var(--line) }
+.lvl{ position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  gap:7px; padding:9px 6px; min-height:38px; border:none; border-radius:0;
+  background:rgba(255,255,255,.92); transition:background .2s, color .2s }
+.lvl b{ font-size:12.5px; font-weight:700; letter-spacing:.02em }
+.lvl i{ font-style:normal; font-family:var(--f-mono); font-size:9px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.lvl::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:2px; transform:scaleX(0);
+  transition:transform .3s var(--ease) }
+.lvl[data-lvl="0"] b{ color:#5b8ae0 } .lvl[data-lvl="0"]::after{ background:#5b8ae0 }
+.lvl[data-lvl="1"] b{ color:var(--accent) } .lvl[data-lvl="1"]::after{ background:var(--accent) }
+.lvl[data-lvl="2"] b{ color:var(--accent-hi) } .lvl[data-lvl="2"]::after{ background:var(--accent-hi) }
+.lvl[data-lvl="3"] b{ color:var(--gold-hi) } .lvl[data-lvl="3"]::after{ background:var(--gold) }
+@media (hover:hover){ .lvl:hover{ background:#fff } .lvl:hover::after{ transform:scaleX(1) } }
+.lvl:active{ background:var(--panel3) }
+.lvl.qbusy{ background:#fff }
+.lvl.qbusy::after{ transform:scaleX(1); animation:qscan 1.1s ease-in-out infinite }
+@keyframes qscan{ 0%,100%{ opacity:.35 } 50%{ opacity:1 } }
+
+/* ---------- 9. Composer ---------- */
+#composer{ flex:none; position:relative; z-index:3; padding:var(--u2) var(--u3) calc(var(--u2) + var(--safe-b));
+  border-top:var(--hair) solid var(--line); background:rgba(255,255,255,.94); backdrop-filter:blur(16px) }
+#composer .wrap{ width:100%; display:flex; flex-direction:column; gap:6px }
+#composer .row{ display:flex; gap:var(--u); align-items:flex-end;
+  background:var(--panel); border:var(--hair) solid var(--line2); border-radius:var(--r2);
+  padding:5px; box-shadow:var(--shadow-1); transition:border-color .2s, box-shadow .3s var(--ease) }
+#composer .row:focus-within{ border-color:var(--accent-lo); box-shadow:0 0 0 3px var(--glow) }
+#prompt-in{ flex:1; min-width:0; min-height:30px; max-height:152px; resize:none; background:transparent;
+  border:none; color:var(--ink); font:inherit; font-size:max(16px,var(--t1)); padding:5px 8px;
+  line-height:1.45 }
+#prompt-in::placeholder{ color:var(--faint) }
+#prompt-in:focus{ outline:none }
+.btn{ border:var(--hair) solid var(--line); border-radius:var(--r1); padding:5px 15px;
+  letter-spacing:.03em; font-size:12.5px; font-weight:600; min-height:30px; flex:none;
+  white-space:nowrap; background:var(--panel2); transition:.2s }
+@media (hover:hover){ .btn:hover{ border-color:var(--accent-lo); color:var(--accent) } }
+.btn:active{ transform:scale(.97) }
+.btn.primary{ background:var(--grad-violet); color:#fff; border-color:transparent;
+  box-shadow:0 2px 10px rgba(47,95,208,.3) }
+@media (hover:hover){ .btn.primary:hover{ color:#fff; filter:brightness(1.09);
+  box-shadow:0 3px 16px rgba(47,95,208,.42) } }
+.btn.primary:disabled{ opacity:.45; cursor:default; filter:none; box-shadow:none }
+.ibtn{ width:30px; height:30px; flex:none; display:grid; place-items:center; color:var(--faint);
+  border:none; border-radius:var(--r1); background:transparent; transition:.2s }
+@media (hover:hover){ .ibtn:hover{ color:var(--accent); background:var(--panel3) } }
+.ibtn:active{ color:var(--accent) }
+.ibtn.rec{ color:#fff; background:linear-gradient(135deg,#e0443a,#b3261e);
+  animation:recpulse 1.4s ease-in-out infinite }
+@keyframes recpulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(224,68,58,.45) } 50%{ box-shadow:0 0 0 7px rgba(224,68,58,0) } }
+#atts{ display:flex; flex-wrap:wrap; gap:6px }
+.att{ display:inline-flex; align-items:center; gap:6px; border:var(--hair) solid var(--line);
+  background:var(--panel2); border-radius:var(--r1); padding:4px 9px; font-size:12px }
+.att b{ font-weight:600; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.att .x{ color:var(--faint); font-weight:700; padding:0 2px; min-width:20px; min-height:20px }
+.att .x:hover{ color:#b3261e }
+
+/* ---------- 10. Status strip ---------- */
+footer.bot{ position:relative; z-index:12; display:flex; align-items:center; justify-content:space-between;
+  padding:0 var(--u3) var(--safe-b); font-family:var(--f-mono); font-size:9.5px; letter-spacing:.16em;
+  color:var(--faint); border-top:var(--hair) solid var(--line);
+  background:linear-gradient(180deg,#ffffff,var(--panel2));
+  text-transform:uppercase }
+
+/* ---------- 11. Rite overlay ---------- */
+#rite{ position:fixed; inset:0; z-index:60; display:flex; flex-direction:column;
+  background:linear-gradient(180deg,#ffffff,#f8fbfe); animation:riteIn .38s var(--ease) both }
+@keyframes riteIn{ from{ opacity:0; transform:scale(.985) } to{ opacity:1; transform:none } }
+#rite .rfx{ position:absolute; inset:0; overflow:hidden; pointer-events:none }
+#rite .rhalo{ position:absolute; left:50%; top:38%; width:130vmin; height:130vmin;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:radial-gradient(circle, rgba(230,196,106,.20) 0 7%, transparent 18%,
+    transparent 32%, rgba(201,154,46,.13) 38%, transparent 45%,
+    transparent 56%, rgba(47,95,208,.10) 62%, transparent 69%);
+  animation:halo 13s ease-in-out infinite }
+#rite .raur{ position:absolute; inset:-25%;
+  background:
+    radial-gradient(40% 32% at 28% 24%, rgba(201,154,46,.15), transparent 70%),
+    radial-gradient(44% 36% at 74% 66%, rgba(47,95,208,.12), transparent 70%);
+  animation:aur 54s ease-in-out infinite alternate }
+#rite header{ position:relative; z-index:2; display:flex; align-items:center; gap:var(--u2); flex:none;
+  height:calc(var(--bar-h) + var(--safe-t)); padding:var(--safe-t) var(--u3) 0;
+  border-bottom:var(--hair) solid var(--line); background:rgba(255,255,255,.85); backdrop-filter:blur(12px) }
+#rite .rmark{ width:24px; height:24px; color:var(--accent); flex:none;
+  filter:drop-shadow(0 0 6px var(--glow)); animation:spin 50s linear infinite }
+#rite .rmark svg{ width:100%; height:100% }
+#rite .rtitle{ font-family:var(--f-disp); font-size:var(--t2); font-weight:600; min-width:0;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#rite header .sp{ flex:1 }
+#rite-body{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  position:relative; z-index:1; padding:var(--u4) var(--u3) calc(var(--u4) + var(--safe-b));
+  scrollbar-width:thin; scrollbar-color:var(--line2) transparent }
+.rcol{ max-width:68ch; margin:0 auto; font-size:var(--t2); line-height:1.78 }
+.rcol h1,.rcol h2,.rcol h3{ font-family:var(--f-disp); line-height:1.28; margin:var(--u4) 0 var(--u2);
+  font-weight:600; color:var(--accent-hi) }
+.rcol h1:first-child,.rcol h2:first-child{ margin-top:0 }
+.rcol h1{ font-size:var(--t3) } .rcol h2{ font-size:calc(var(--t2)*1.12) } .rcol h3{ font-size:var(--t2) }
+.rcol h2::after{ content:""; display:block; width:56px; height:1px; margin-top:8px;
+  background:linear-gradient(90deg,var(--gold),transparent) }
+.rcol p{ margin:var(--u2) 0 } .rcol ul,.rcol ol{ margin:var(--u2) 0 var(--u2) var(--u3) }
+.rcol li{ margin:7px 0 } .rcol li::marker{ color:var(--gold-hi) }
+.rcol blockquote{ border-left:3px solid var(--gold); padding:var(--u2) var(--u3); color:#5b4f31;
+  background:linear-gradient(90deg,rgba(230,196,106,.16),rgba(230,196,106,.03));
+  border-radius:0 var(--r2) var(--r2) 0; margin:var(--u3) 0; font-family:var(--f-disp);
+  font-size:calc(var(--t2)*1.04); line-height:1.75 }
+.rcol strong{ color:var(--accent-ink) }
+.rcol code{ font-family:var(--f-mono); font-size:.86em; background:var(--panel3); padding:1px 5px; border-radius:4px }
+.rcol hr{ border:none; height:1px; margin:var(--u3) 0;
+  background:linear-gradient(90deg,transparent,var(--line2),transparent) }
+.rcol .err{ color:#8f2130; text-align:center; padding:var(--u4) }
+
+/* ---------- 12. Breakpoints ---------- */
+@media (max-width:1100px){ :root{ --rail-w:60px } .realm{ width:50px } .realm em{ font-size:8px } }
+@media (max-width:899px){
+  /* rail drops to a bottom dock; index becomes a drawer */
+  #app{ grid-template-columns:100%;
+    grid-template-rows:calc(var(--bar-h) + var(--safe-t)) minmax(0,1fr) calc(62px + var(--safe-b)) }
+  header.top{ grid-column:1; grid-row:1; padding:var(--safe-t) var(--u2) 0 }
+  #chat{ grid-column:1; grid-row:2 }
+  #side{ grid-column:1; grid-row:2; position:fixed; z-index:40;
+    top:calc(var(--bar-h) + var(--safe-t)); bottom:0; left:0; width:min(88vw,340px);
+    transform:translateX(-105%); transition:transform .34s var(--ease);
+    box-shadow:16px 0 50px rgba(20,26,42,.20) }
+  #side.open{ transform:none }
+  footer.bot{ display:none }
+  #rail{ grid-column:1; grid-row:3; flex-direction:row; align-items:center; justify-content:space-around;
+    height:100%; padding:0 var(--u) var(--safe-b); gap:0; overflow:hidden;
+    border-right:none; border-top:var(--hair) solid var(--line) }
+  #rail::after{ top:0; bottom:auto; left:0; right:0; width:auto; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(143,176,236,.45),rgba(201,154,46,.35),transparent) }
+  #sigil, #railmark, .rail-sp{ display:none }
+  #realms{ flex-direction:row; justify-content:space-around; gap:2px; width:100%; min-width:0 }
+  .realm{ width:auto; flex:1 1 0; min-width:0; padding:8px 2px 7px; min-height:52px }
+  .realm em{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .realm.active::before{ left:50%; top:2px; transform:translateX(-50%);
+    width:22px; height:3px; border-radius:0 0 3px 3px }
+  @keyframes barIn{ from{ opacity:0; width:6px } to{ opacity:1; width:22px } }
+  #menu-btn{ display:grid }
+  header.top .cmark{ display:none }
+  #rites{ flex:0 0 auto }
+  #rites .rite-btn{ padding:0 11px; font-size:12px }
+  #feed{ padding:var(--u2) }
+  #composer{ padding:var(--u2) var(--u2) calc(var(--u2) + var(--safe-b)) }
+}
+@media (max-width:599px){
+  .realm em{ display:none }
+  #rail{ height:100% }
+  .realm svg{ width:22px; height:22px }
+  .realm{ min-height:48px }
+  #app{ grid-template-rows:calc(var(--bar-h) + var(--safe-t)) minmax(0,1fr) calc(56px + var(--safe-b)) }
+  #rites .rite-btn{ font-size:0; padding:0; width:38px; flex:0 0 38px; gap:0 }
+  #rites .rite-btn svg{ width:17px; height:17px }
+  .lvl i{ display:none }
+  .lvl{ min-height:36px; padding:8px 2px }
+  .lvl b{ font-size:11.5px }
+  #subject-name{ font-size:var(--t1) }
+  .msg{ padding:var(--u2) }
+  .msg.ai{ padding-left:calc(var(--u2) + 4px) }
+  #feed{ padding:var(--u2) var(--u) }
+}
+@media (max-height:520px) and (orientation:landscape){
+  :root{ --bar-h:48px }
+  #rail{ height:calc(50px + var(--safe-b)) }
+  .realm em{ display:none }
+}
+
+/* ---------- 13. Arrival ---------- */
+@keyframes veilUp{ from{ opacity:0; transform:translateY(-8px) } to{ opacity:1; transform:none } }
+@keyframes veilIn{ from{ opacity:0; transform:translateX(-12px) } to{ opacity:1; transform:none } }
+@keyframes veilFade{ from{ opacity:0 } to{ opacity:1 } }
+body.boot #rail{ animation:veilIn .5s var(--ease) both }
+body.boot header.top{ animation:veilUp .5s var(--ease) .06s both }
+body.boot #side{ animation:veilIn .55s var(--ease) .12s both }
+body.boot #feedfx{ animation:veilFade 1.4s var(--ease-soft) .1s both }
+body.boot #levels{ animation:veilUp .5s var(--ease) .2s both }
+body.boot #composer{ animation:veilUp .5s var(--ease) .24s both }
+body.boot footer.bot{ animation:veilFade .6s var(--ease) .3s both }
+body.boot #logo{ animation:sigilWake 1.1s var(--ease) both }
+@keyframes sigilWake{ from{ opacity:0; transform:rotate(-70deg) scale(.6) } to{ opacity:1; transform:none } }
+#groups.swap{ animation:reInk .32s var(--ease) both }
+@keyframes reInk{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+
+/* ---------- 14. Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important }
+  #feedfx .fx1{ opacity:.06; transform:scale(1) }
+  #feedfx .halo{ opacity:.9 } #feedfx .aur{ opacity:.8 }
+  #feedfx .fx2, #feedfx .fx3, #feedfx .fx4, #feedfx .stars{ display:none }
+  #chat::before{ display:none }
+  body.boot *{ animation:none !important }
+}
+
+
+/* ============================================================
+   v2 — Beit Midrash: source pane, library, palette, calendar
+   ============================================================ */
+:root{ --src-w:clamp(300px, 27vw, 420px); }
+#app.src-open{ grid-template-columns:var(--rail-w) var(--side-w) var(--src-w) minmax(0,1fr) }
+#app.src-open header.top{ grid-column:2 / -1 }
+#app.src-open #source{ grid-column:3; grid-row:2; display:flex }
+#app.src-open #chat{ grid-column:4; grid-row:2 }
+#app.src-open footer.bot{ grid-column:2 / -1 }
+
+/* ---- source pane ---- */
+#source{ display:none; flex-direction:column; min-height:0; position:relative; z-index:11;
+  background:linear-gradient(180deg,#ffffff,#fcfdff); border-right:var(--hair) solid var(--line) }
+#source .shead{ height:44px; flex:none; display:flex; align-items:center; gap:6px; padding:0 var(--u2);
+  border-bottom:var(--hair) solid var(--line);
+  background:linear-gradient(180deg,#ffffff,var(--panel2)) }
+#source .shead b{ font-family:var(--f-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 }
+.sbtn{ min-width:28px; height:28px; display:grid; place-items:center; color:var(--faint);
+  border:var(--hair) solid transparent; border-radius:var(--r1); font-size:11px; padding:0 6px }
+@media (hover:hover){ .sbtn:hover{ color:var(--accent); background:var(--panel3); border-color:var(--line) } }
+.sbtn.on{ color:var(--accent); border-color:var(--accent-lo); background:var(--panel3) }
+#src-form{ flex:none; display:flex; gap:6px; padding:8px var(--u2); border-bottom:var(--hair) solid var(--line) }
+#src-in{ flex:1; min-width:0; height:30px; background:var(--panel); border:var(--hair) solid var(--line);
+  border-radius:var(--r1); padding:4px 10px; font:inherit; font-size:max(16px,13px); color:var(--ink) }
+#src-in:focus{ outline:none; border-color:var(--accent-lo); box-shadow:0 0 0 3px var(--glow) }
+#src-body{ flex:1; overflow-y:auto; overscroll-behavior:contain; padding:var(--u2) var(--u3) var(--u4);
+  scrollbar-width:thin; scrollbar-color:var(--line2) transparent }
+#src-body::-webkit-scrollbar{ width:9px }
+#src-body::-webkit-scrollbar-thumb{ background:var(--line2); border-radius:5px; border:3px solid transparent; background-clip:content-box }
+.src-ref{ font-family:var(--f-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold-hi); margin-bottom:4px }
+.src-title{ font-size:var(--t2); font-weight:650; margin-bottom:var(--u2); letter-spacing:-.01em }
+.src-he{ direction:rtl; text-align:right; font-size:calc(var(--t2)*1.16); line-height:2;
+  font-family:"Frank Ruhl Libre","Times New Roman",serif; color:var(--ink);
+  padding:var(--u2); background:linear-gradient(180deg,rgba(230,207,149,.13),transparent);
+  border-right:3px solid var(--gold-lo); border-radius:var(--r1) 0 0 var(--r1); margin-bottom:var(--u2) }
+.src-en{ font-size:var(--t1); line-height:1.75; color:var(--ink) }
+.src-ver{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.1em; color:var(--faint);
+  margin-top:6px; text-transform:uppercase }
+.src-nav{ display:flex; gap:6px; margin:var(--u3) 0 var(--u2) }
+.src-nav button{ flex:1; border:var(--hair) solid var(--line); border-radius:var(--r1); padding:6px;
+  font-size:11.5px; font-weight:600; color:var(--dim); background:var(--panel) }
+@media (hover:hover){ .src-nav button:hover{ border-color:var(--accent-lo); color:var(--accent) } }
+.src-links{ margin-top:var(--u3); border-top:var(--hair) solid var(--line); padding-top:var(--u2) }
+.src-links h4{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--faint); margin-bottom:8px }
+.src-link{ display:block; width:100%; text-align:left; padding:5px 8px; border-radius:var(--r1);
+  font-size:12.5px; color:var(--ink) }
+@media (hover:hover){ .src-link:hover{ background:var(--panel3); color:var(--accent-hi) } }
+.src-empty{ color:var(--faint); font-size:var(--t1); text-align:center; padding:var(--u6) var(--u2); line-height:1.8 }
+.src-empty b{ display:block; color:var(--dim); margin-bottom:6px; font-size:var(--t2); font-weight:600 }
+.src-err{ color:#8f2130; background:#fdf4f5; border:var(--hair) solid #e9c9cf; border-radius:var(--r1);
+  padding:var(--u2); font-size:12.5px }
+.src-out{ display:inline-block; margin-top:var(--u2); font-size:11.5px; color:var(--accent);
+  text-decoration:none; border-bottom:1px solid var(--accent-lo) }
+
+/* ---- citation chips inside answers ---- */
+.cite{ display:inline; font:inherit; color:var(--accent-ink); font-weight:600; cursor:pointer;
+  border-bottom:1.5px dotted var(--accent-lo); padding:0 1px; border-radius:2px }
+@media (hover:hover){ .cite:hover{ background:var(--glow); border-bottom-style:solid } }
+
+/* ---- message tools ---- */
+.msg.ai .mtools{ position:absolute; top:8px; right:8px; display:flex; gap:4px; opacity:0; transition:opacity .2s }
+.msg.ai:hover .mtools, .msg.ai .mtools:focus-within{ opacity:1 }
+@media (hover:none){ .msg.ai .mtools{ opacity:.6 } }
+.mtool{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--faint); border:var(--hair) solid var(--line); border-radius:var(--r1); padding:3px 8px;
+  background:var(--panel) }
+@media (hover:hover){ .mtool:hover{ color:var(--accent); border-color:var(--accent-lo) } }
+.mtool.on{ color:#fff; background:var(--accent); border-color:var(--accent) }
+
+/* ---- web-search activity + citations ---- */
+.searching{ display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--accent-ink);
+  background:var(--panel3); border-radius:999px; padding:4px 12px; margin:4px 0 }
+.searching i{ width:6px; height:6px; border-radius:50%; background:var(--accent); animation:tb 1.2s ease-in-out infinite }
+.srcnote{ margin-top:var(--u2); padding-top:var(--u); border-top:var(--hair) solid var(--line);
+  font-size:11.5px; color:var(--dim) }
+.srcnote a{ color:var(--accent); display:inline-block; margin-right:10px }
+
+/* ---- library drawer ---- */
+#library{ position:fixed; top:0; right:0; bottom:0; width:min(92vw, 460px); z-index:70;
+  background:var(--panel); border-left:var(--hair) solid var(--line); box-shadow:-18px 0 60px rgba(35,43,64,.14);
+  transform:translateX(105%); transition:transform .34s var(--ease); display:flex; flex-direction:column }
+#library.open{ transform:none }
+#library header{ height:calc(var(--bar-h) + var(--safe-t)); flex:none; display:flex; align-items:center;
+  gap:var(--u2); padding:var(--safe-t) var(--u3) 0; border-bottom:var(--hair) solid var(--line);
+  background:linear-gradient(180deg,#fff,var(--panel2)) }
+#library header b{ flex:1; font-size:var(--t2); font-weight:650 }
+#lib-tabs{ flex:none; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+  border-bottom:var(--hair) solid var(--line) }
+#lib-tabs button{ padding:9px 4px; font-size:11.5px; font-weight:600; color:var(--dim); background:var(--panel2) }
+#lib-tabs button.on{ color:var(--accent); background:#fff; box-shadow:inset 0 -2px 0 var(--accent) }
+#lib-body{ flex:1; overflow-y:auto; padding:var(--u2) var(--u3) var(--u6) }
+.lib-item{ border:var(--hair) solid var(--line); border-radius:var(--r2); padding:var(--u2);
+  margin-bottom:8px; background:var(--panel); position:relative }
+.lib-item h5{ font-size:13.5px; font-weight:650; margin-bottom:3px; padding-right:52px }
+.lib-item p{ font-size:12px; color:var(--dim); line-height:1.55;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+.lib-item .meta{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.1em; color:var(--faint);
+  text-transform:uppercase; margin-top:6px }
+.lib-item .x{ position:absolute; top:8px; right:8px; color:var(--faint); font-size:15px; line-height:1;
+  padding:4px 7px; border-radius:var(--r1) }
+.lib-item .x:hover{ color:#b3261e; background:var(--panel3) }
+.lib-item.clickable{ cursor:pointer }
+@media (hover:hover){ .lib-item.clickable:hover{ border-color:var(--accent-lo); box-shadow:0 0 0 3px var(--glow) } }
+.lib-empty{ color:var(--faint); text-align:center; padding:var(--u6) var(--u2); font-size:var(--t1); line-height:1.8 }
+#lib-note{ width:100%; min-height:90px; resize:vertical; border:var(--hair) solid var(--line);
+  border-radius:var(--r2); padding:var(--u2); font:inherit; font-size:max(16px,13px); color:var(--ink);
+  background:var(--panel2) }
+#lib-note:focus{ outline:none; border-color:var(--accent-lo); box-shadow:0 0 0 3px var(--glow) }
+.lib-actions{ display:flex; gap:8px; margin:var(--u2) 0 var(--u3) }
+.plan-step{ display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:var(--hair) solid var(--line) }
+.plan-step:last-child{ border-bottom:none }
+.plan-step input{ margin-top:3px; accent-color:var(--accent); width:16px; height:16px; flex:none }
+.plan-step span{ font-size:13px; line-height:1.6 }
+.plan-step.done span{ color:var(--faint); text-decoration:line-through }
+
+/* ---- calendar chip + panel ---- */
+#cal-chip{ display:flex; align-items:center; gap:7px; height:32px; padding:0 12px; flex:none;
+  border:var(--hair) solid var(--line); border-radius:999px; background:var(--panel);
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.1em; color:var(--dim); white-space:nowrap;
+  max-width:280px; overflow:hidden }
+@media (hover:hover){ #cal-chip:hover{ border-color:var(--gold-lo); color:var(--gold-hi); box-shadow:0 0 0 3px var(--glow-gold) } }
+#cal-chip .dot{ width:6px; height:6px; border-radius:50%; background:var(--gold); flex:none;
+  box-shadow:0 0 8px var(--glow-gold) }
+#cal-chip b{ color:var(--ink); font-weight:600; overflow:hidden; text-overflow:ellipsis }
+#calendar{ position:fixed; top:calc(var(--bar-h) + var(--safe-t) + 6px); right:var(--u3); width:min(94vw,340px);
+  z-index:65; background:var(--panel); border:var(--hair) solid var(--line); border-radius:var(--r3);
+  box-shadow:var(--shadow-2); padding:var(--u3); display:none }
+#calendar.open{ display:block }
+#calendar h4{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--faint); margin:var(--u2) 0 6px }
+#calendar h4:first-child{ margin-top:0 }
+#cal-heb{ font-size:var(--t3); font-weight:650; letter-spacing:-.01em }
+#cal-heb small{ display:block; font-size:12px; font-weight:400; color:var(--dim); margin-top:2px }
+.cal-row{ display:flex; justify-content:space-between; gap:var(--u2); padding:5px 0;
+  border-bottom:var(--hair) solid var(--line); font-size:12.5px }
+.cal-row:last-child{ border-bottom:none }
+.cal-row span:last-child{ color:var(--dim); font-family:var(--f-mono); font-size:10.5px; white-space:nowrap }
+.cal-act{ width:100%; margin-top:var(--u2); border:var(--hair) solid var(--line); border-radius:var(--r1);
+  padding:8px; font-size:12px; font-weight:600; color:var(--accent) }
+.cal-act:hover{ border-color:var(--accent-lo); background:var(--panel3) }
+
+/* ---- command palette ---- */
+#palette{ position:fixed; inset:0; z-index:80; display:none; align-items:flex-start; justify-content:center;
+  padding:12vh var(--u3) var(--u3); background:rgba(35,43,64,.30); backdrop-filter:blur(3px) }
+#palette.open{ display:flex }
+#pal-box{ width:min(640px,100%); background:var(--panel); border:var(--hair) solid var(--line2);
+  border-radius:var(--r3); box-shadow:var(--shadow-2); overflow:hidden; animation:palIn .22s var(--ease) both }
+@keyframes palIn{ from{ opacity:0; transform:translateY(-10px) scale(.99) } to{ opacity:1; transform:none } }
+#pal-in{ width:100%; border:none; border-bottom:var(--hair) solid var(--line); padding:var(--u3);
+  font:inherit; font-size:max(16px,var(--t2)); color:var(--ink); background:transparent }
+#pal-in:focus{ outline:none }
+#pal-list{ max-height:52vh; overflow-y:auto; padding:6px }
+.pal-item{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:9px 12px;
+  border-radius:var(--r1); font-size:13.5px; color:var(--ink) }
+.pal-item .k{ font-family:var(--f-mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--faint); border:var(--hair) solid var(--line); border-radius:4px; padding:2px 6px; flex:none }
+.pal-item .sub2{ color:var(--faint); font-size:11.5px; margin-left:auto; white-space:nowrap }
+.pal-item.sel{ background:var(--panel3); color:var(--accent-hi) }
+.pal-item.sel .k{ border-color:var(--accent-lo); color:var(--accent) }
+#pal-hint{ padding:8px var(--u3); border-top:var(--hair) solid var(--line); background:var(--panel2);
+  font-family:var(--f-mono); font-size:9.5px; letter-spacing:.12em; color:var(--faint); text-transform:uppercase }
+
+/* ---- responsive ---- */
+@media (max-width:1180px){
+  #app.src-open{ grid-template-columns:var(--rail-w) 0 var(--src-w) minmax(0,1fr) }
+  #app.src-open #side{ position:fixed; z-index:40; top:calc(var(--bar-h) + var(--safe-t)); bottom:0; left:var(--rail-w);
+    width:min(80vw,320px); transform:translateX(-108%); transition:transform .3s var(--ease);
+    box-shadow:16px 0 50px rgba(20,26,42,.18) }
+  #app.src-open #side.open{ transform:none }
+}
+@media (max-width:899px){
+  #app.src-open{ grid-template-columns:100% }
+  #app.src-open #source{ position:fixed; z-index:45; top:calc(var(--bar-h) + var(--safe-t));
+    bottom:calc(62px + var(--safe-b)); left:0; right:0; width:auto; border-right:none;
+    box-shadow:0 -10px 50px rgba(20,26,42,.16) }
+  #app.src-open #chat{ grid-column:1; grid-row:2 }
+  #app.src-open #side{ left:0 }
+  #cal-chip{ display:none }
+  #calendar{ right:var(--u2); left:var(--u2); width:auto }
+}
+@media (max-width:599px){
+  #library{ width:100vw }
+  #palette{ padding:8vh var(--u2) var(--u2) }
+}
+@media (prefers-reduced-motion:reduce){
+  #library, #pal-box{ transition:none !important; animation:none !important }
+}
+
+/* ============================================================
+   v3 — visual system: theme, density, refined reading surface
+   ============================================================ */
+
+/* ---- night mode (opt-in or system) ---- */
+html[data-theme="dark"]{
+  --bg:#0e1420; --panel:#161d2b; --panel2:#1b2333; --panel3:#222b3d;
+  --ink:#e7ecf5; --dim:#a3aec2; --faint:#8792a8;
+  --line:#263042; --line2:#33405a;
+  --rail:#0b1119; --rail2:#131b28; --rail-ink:#93a0b8;
+  --accent:#6ea6ea; --accent-lo:#3d6ea8; --accent-hi:#a9cbf2; --accent-ink:#8bbdf0;
+  --gold:#d9b76a; --gold-lo:#7a6636; --gold-hi:#e2c68a;
+  --glow:rgba(110,166,234,.18); --glow-gold:rgba(217,183,106,.20);
+  --grad-violet:linear-gradient(135deg,#3f7fd0 0%,#2a5aa0 100%);
+  --shadow-1:0 1px 2px rgba(0,0,0,.32);
+  --shadow-2:0 2px 10px rgba(0,0,0,.4), 0 18px 44px rgba(0,0,0,.36);
+  --shadow-lift:0 3px 14px rgba(0,0,0,.42), 0 18px 44px rgba(0,0,0,.34);
+  color-scheme:dark;
+}
+html[data-theme="dark"] body::before{
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(110,166,234,.10), transparent 62%),
+    radial-gradient(60% 46% at 14% 4%, rgba(110,166,234,.08), transparent 72%),
+    radial-gradient(52% 42% at 90% 10%, rgba(217,183,106,.07), transparent 72%);
+}
+html[data-theme="dark"] #chat{ background:linear-gradient(180deg,#131a27 0%,#111825 45%,#0f1622 100%) }
+html[data-theme="dark"] #source{ background:linear-gradient(180deg,#161d2b,#141b28) }
+html[data-theme="dark"] .msg.ai{ background:linear-gradient(180deg,#182031,#161d2b) }
+html[data-theme="dark"] header.top,
+html[data-theme="dark"] #composer,
+html[data-theme="dark"] #levels{ background:rgba(22,29,43,.86) }
+html[data-theme="dark"] #groups summary{ background:rgba(27,35,51,.94) }
+html[data-theme="dark"] #side .tools,
+html[data-theme="dark"] #source .shead,
+html[data-theme="dark"] footer.bot,
+html[data-theme="dark"] #library header{ background:linear-gradient(180deg,#1b2333,#161d2b) }
+html[data-theme="dark"] .lvl{ background:rgba(22,29,43,.9) }
+html[data-theme="dark"] .realm.active{ background:#1e293c }
+html[data-theme="dark"] .msg blockquote{ color:#d9c79b;
+  background:linear-gradient(90deg,rgba(217,183,106,.10),transparent) }
+html[data-theme="dark"] .rcol blockquote{ color:#dcc9a0;
+  background:linear-gradient(90deg,rgba(217,183,106,.12),rgba(217,183,106,.02)) }
+html[data-theme="dark"] .src-he{ background:linear-gradient(180deg,rgba(217,183,106,.09),transparent) }
+html[data-theme="dark"] .msg.err{ color:#ffb4b4; background:#2b1a1e; border-color:#4a2a30 }
+html[data-theme="dark"] .src-err{ color:#ffb4b4; background:#2b1a1e; border-color:#4a2a30 }
+html[data-theme="dark"] #rite{ background:linear-gradient(180deg,#141b28,#0f1622) }
+html[data-theme="dark"] #toast{ background:#e7ecf5; color:#0e1420 }
+html[data-theme="dark"] .msg.user{ color:#fff }
+html[data-theme="dark"] #feedfx .stars span{ opacity:.22 }
+html[data-theme="dark"] #feedfx .fx1,
+html[data-theme="dark"] #feedfx .fx2{ opacity:.10 }
+
+/* ---- density + reading size ---- */
+html[data-density="compact"]{ --u2:12px; --u3:18px; --bar-h:48px }
+html[data-density="compact"] .msg{ padding:11px 15px }
+html[data-density="compact"] .sub{ min-height:26px; padding:3px 11px }
+html[data-density="compact"] .lvl{ min-height:30px }
+html[data-read="large"]{ --t1:16px; --t2:19px }
+html[data-read="xl"]{ --t1:18px; --t2:21px }
+html[data-read="large"] .msg, html[data-read="xl"] .msg{ line-height:1.75 }
+html[data-read="large"] .src-he{ font-size:26px } html[data-read="xl"] .src-he{ font-size:29px }
+
+/* ---- reading progress on the workspace ---- */
+#readbar{ position:absolute; left:0; right:0; top:0; height:2px; z-index:6; pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),var(--gold)); transform-origin:0 50%;
+  transform:scaleX(0); transition:transform .12s linear, opacity .3s; opacity:0 }
+#readbar.on{ opacity:.85 }
+
+/* ---- jump to latest ---- */
+#jump{ position:absolute; right:var(--u3); bottom:calc(var(--u3) + 4px); z-index:5;
+  display:none; align-items:center; gap:7px; height:34px; padding:0 14px;
+  border:var(--hair) solid var(--line2); border-radius:999px; background:var(--panel);
+  box-shadow:var(--shadow-2); font-size:12px; font-weight:600; color:var(--accent-ink) }
+#jump.on{ display:flex; animation:riseIn .28s var(--ease) both }
+@media (hover:hover){ #jump:hover{ border-color:var(--accent-lo) } }
+
+/* ---- refined message surface ---- */
+.msg{ position:relative }
+.msg.ai{ padding-top:calc(var(--u2) + 2px) }
+.msg .stamp{ position:absolute; left:var(--u3); bottom:6px; font-family:var(--f-mono); font-size:9px;
+  letter-spacing:.12em; color:var(--faint); opacity:0; transition:opacity .2s; text-transform:uppercase }
+.msg.ai:hover .stamp{ opacity:.8 }
+.msg .readtime{ font-family:var(--f-mono); font-size:9px; letter-spacing:.12em; color:var(--faint);
+  text-transform:uppercase; margin-left:8px }
+
+/* skeleton while thinking — calmer than bouncing dots */
+.skel{ display:block }
+.skel i{ display:block; height:11px; border-radius:5px; margin:9px 0;
+  background:linear-gradient(90deg,var(--panel3) 25%,var(--panel2) 37%,var(--panel3) 63%);
+  background-size:400% 100%; animation:shimmer 1.5s ease-in-out infinite }
+.skel i:nth-child(1){ width:38% } .skel i:nth-child(2){ width:92% }
+.skel i:nth-child(3){ width:84% } .skel i:nth-child(4){ width:66% }
+@keyframes shimmer{ 0%{ background-position:100% 0 } 100%{ background-position:0 0 } }
+
+/* ---- follow-up suggestion chips ---- */
+.followups{ display:flex; flex-wrap:wrap; gap:6px; margin-top:var(--u2); padding-top:var(--u2);
+  border-top:var(--hair) solid var(--line) }
+.followups .fu-label{ width:100%; font-family:var(--f-mono); font-size:9px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--faint); margin-bottom:2px }
+.fu{ border:var(--hair) solid var(--line2); border-radius:999px; padding:6px 14px; font-size:12.5px;
+  color:var(--accent-ink); background:var(--panel); text-align:left; line-height:1.4;
+  transition:border-color .18s, box-shadow .24s var(--ease), transform .16s var(--ease) }
+@media (hover:hover){ .fu:hover{ border-color:var(--accent-lo); box-shadow:0 0 0 3px var(--glow); transform:translateY(-1px) } }
+.fu:active{ transform:translateY(0) scale(.98) }
+
+/* ---- selection action ---- */
+#selact{ position:fixed; z-index:78; display:none; gap:2px; padding:3px;
+  background:var(--panel); border:var(--hair) solid var(--line2); border-radius:999px;
+  box-shadow:var(--shadow-2) }
+#selact.on{ display:flex; animation:palIn .16s var(--ease) both }
+#selact button{ font-size:11.5px; font-weight:600; color:var(--ink); padding:6px 13px; border-radius:999px }
+@media (hover:hover){ #selact button:hover{ background:var(--panel3); color:var(--accent) } }
+
+/* ---- workspace home (empty thread) ---- */
+#home{ max-width:760px; margin:0 auto; padding:var(--u4) 0 }
+#home .hero{ text-align:center; margin-bottom:var(--u4) }
+#home .hero .mark{ width:56px; height:56px; margin:0 auto var(--u2); color:var(--accent);
+  filter:drop-shadow(0 0 14px var(--glow)) }
+#home .hero .mark svg{ width:100%; height:100% }
+#home .hero h2{ font-size:var(--t3); font-weight:650; letter-spacing:-.015em; margin-bottom:6px }
+#home .hero p{ color:var(--dim); font-size:var(--t1); max-width:46ch; margin:0 auto; line-height:1.7 }
+#home .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px }
+.hcard{ text-align:left; border:var(--hair) solid var(--line); border-radius:var(--r2); padding:var(--u2) var(--u3);
+  background:var(--panel); box-shadow:var(--shadow-1); transition:border-color .18s, box-shadow .26s var(--ease), transform .18s var(--ease) }
+@media (hover:hover){ .hcard:hover{ border-color:var(--accent-lo); box-shadow:0 0 0 3px var(--glow), var(--shadow-1); transform:translateY(-2px) } }
+.hcard .k{ font-family:var(--f-mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold-hi); display:block; margin-bottom:4px }
+.hcard b{ display:block; font-size:14px; font-weight:650; margin-bottom:3px }
+.hcard span{ color:var(--dim); font-size:12px; line-height:1.55; display:block }
+
+/* ---- source pane tabs ---- */
+#src-tabs{ flex:none; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
+  border-bottom:var(--hair) solid var(--line) }
+#src-tabs button{ padding:8px 4px; font-size:11px; font-weight:600; color:var(--dim); background:var(--panel2) }
+#src-tabs button.on{ color:var(--accent); background:var(--panel); box-shadow:inset 0 -2px 0 var(--accent) }
+
+/* ---- settings menu ---- */
+#settings{ position:fixed; top:calc(var(--bar-h) + var(--safe-t) + 6px); right:var(--u3); width:min(94vw,270px);
+  z-index:66; background:var(--panel); border:var(--hair) solid var(--line); border-radius:var(--r3);
+  box-shadow:var(--shadow-2); padding:var(--u2); display:none }
+#settings.open{ display:block }
+#settings h4{ font-family:var(--f-mono); font-size:9px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--faint); margin:var(--u2) 0 7px } #settings h4:first-child{ margin-top:2px }
+.seg{ display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; padding:3px;
+  background:var(--panel3); border-radius:var(--r1) }
+.seg button{ padding:6px 4px; font-size:11.5px; font-weight:600; color:var(--dim); border-radius:5px }
+.seg button.on{ background:var(--panel); color:var(--accent); box-shadow:var(--shadow-1) }
+#settings .krow{ display:flex; justify-content:space-between; align-items:center; padding:5px 0;
+  font-size:12px; color:var(--dim) }
+#settings .krow kbd{ font-family:var(--f-mono); font-size:10px; background:var(--panel3);
+  border:var(--hair) solid var(--line); border-radius:4px; padding:2px 6px; color:var(--ink) }
+
+@media (prefers-reduced-motion:reduce){
+  .skel i{ animation:none }
+  #jump.on, .fu, .hcard, #selact.on{ animation:none !important; transition:none !important }
+}
+
+/* ============================================================
+   v4 — PRECISION
+   The console, sharpened: cooler light, tighter geometry,
+   hairline structure, engineered type. No softness, no nostalgia.
+   ============================================================ */
+
+:root{
+  /* geometry: sharper, tighter, measured */
+  --r1:4px; --r2:6px; --r3:8px;
+  --bar-h:52px;
+  --side-w:clamp(258px, 22vw, 320px);
+  --rail-w:64px;
+
+  /* surfaces: cool, near-neutral, faintly blue — laboratory light */
+  --bg:#faf9fd; --panel:#ffffff; --panel2:#f6f3fb; --panel3:#efeaf7;
+  --ink:#0f172a; --dim:#55637a; --faint:#636d7d;
+  --line:#e9e4f2; --line2:#d5cce6;
+
+  /* rail: graphite, not navy */
+  --rail:#1a1030; --rail2:#241645; --rail-ink:#a596c0;
+
+  /* signal: electric, precise */
+  --accent:#5b21b6; --accent-lo:#b295e8; --accent-hi:#42167f; --accent-ink:#5320a8;
+  --gold:#b8860b; --gold-lo:#e6c574; --gold-hi:#7d5c08;
+  --glow:rgba(91,33,182,.15); --glow-gold:rgba(184,134,11,.18);
+  --grad-violet:linear-gradient(180deg,#6d28d9 0%,#4c1690 100%);
+
+  --shadow-1:0 1px 1px rgba(15,23,42,.04);
+  --shadow-2:0 1px 2px rgba(15,23,42,.06), 0 12px 28px rgba(15,23,42,.10);
+  --shadow-lift:0 1px 2px rgba(91,33,182,.22), 0 10px 26px rgba(91,33,182,.16);
+
+  --f-ui:"Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-disp:"Inter","SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;
+
+  --ease:cubic-bezier(.2,.9,.28,1);
+}
+html[data-theme="dark"]{
+  --bg:#0d0918; --panel:#151022; --panel2:#1b142c; --panel3:#241b3a;
+  --ink:#e8edf6; --dim:#9aa7bb; --faint:#7b8698;
+  --line:#271f3c; --line2:#392e52;
+  --rail:#05080f; --rail2:#0c1220; --rail-ink:#8592a6;
+  --accent:#a683ea; --accent-lo:#5a3a9e; --accent-hi:#cbb6f5; --accent-ink:#b795ef;
+  --gold:#d9ad4a; --gold-lo:#6d5620; --gold-hi:#e8c574;
+  --glow:rgba(166,131,234,.18);
+}
+
+/* the ground: a faint engineering grid instead of a glow */
+body::before{
+  background:
+    linear-gradient(to right, rgba(91,33,182,.030) 1px, transparent 1px) 0 0/64px 64px,
+    linear-gradient(to bottom, rgba(91,33,182,.030) 1px, transparent 1px) 0 0/64px 64px,
+    radial-gradient(90% 55% at 50% -8%, rgba(255,255,255,.9), transparent 62%),
+    radial-gradient(48% 38% at 92% 6%, rgba(91,33,182,.07), transparent 70%);
+}
+html[data-theme="dark"] body::before{
+  background:
+    linear-gradient(to right, rgba(150,110,235,.05) 1px, transparent 1px) 0 0/64px 64px,
+    linear-gradient(to bottom, rgba(150,110,235,.05) 1px, transparent 1px) 0 0/64px 64px,
+    radial-gradient(90% 55% at 50% -8%, rgba(150,110,235,.09), transparent 62%);
+}
+
+/* ---------- masthead ---------- */
+header.top{ background:rgba(255,255,255,.78); backdrop-filter:blur(20px) saturate(1.6);
+  border-bottom:var(--hair) solid var(--line) }
+html[data-theme="dark"] header.top{ background:rgba(15,21,32,.82) }
+header.top::after{ background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--gold) 62%,transparent);
+  opacity:.28; height:1px }
+#subject-name{ font-family:var(--f-disp); font-weight:640; letter-spacing:-.022em }
+#subject-cat{ font-size:9px; letter-spacing:.2em }
+.hbtn{ border-radius:var(--r1) }
+
+/* ---------- rail: graphite, engraved ---------- */
+#rail{ background:linear-gradient(180deg,var(--rail2),var(--rail)); border-right:none }
+#rail::after{ background:linear-gradient(180deg,transparent,rgba(77,149,255,.5),rgba(184,134,11,.3),transparent);
+  opacity:.7 }
+#sigil{ color:#c4a9f0 }
+#logo{ filter:drop-shadow(0 0 10px rgba(150,110,235,.5)) }
+.realm{ border-radius:var(--r1); width:52px; padding:8px 2px 7px }
+.realm em{ font-size:8px; letter-spacing:.12em }
+.realm.active{ background:rgba(109,40,217,.18); box-shadow:inset 0 0 0 1px rgba(178,149,232,.3) }
+.realm.active::before{ width:2px; height:20px; border-radius:0; left:-4px;
+  background:var(--accent); box-shadow:0 0 12px rgba(150,110,235,.9) }
+#railmark{ color:#3a465c; font-size:8px; letter-spacing:.3em }
+
+/* ---------- index panel ---------- */
+#side{ background:var(--panel); border-right:var(--hair) solid var(--line) }
+#side .tools{ height:40px; background:var(--panel2); border-bottom:var(--hair) solid var(--line) }
+#search{ font-size:max(16px,13px) }
+#count{ font-family:var(--f-mono); font-size:9px; letter-spacing:.16em; background:none;
+  border:var(--hair) solid var(--line); border-radius:var(--r1); padding:2px 6px }
+#groups details{ border-bottom:var(--hair) solid var(--line) }
+#groups summary{ padding:8px var(--u2); font-size:9px; letter-spacing:.2em;
+  background:var(--panel2); border-bottom:var(--hair) solid transparent }
+html[data-theme="dark"] #groups summary{ background:var(--panel2) }
+#groups summary::before{ width:5px; height:5px; border-width:1.4px }
+#groups summary .n{ font-family:var(--f-mono); font-size:9px }
+.subs{ padding:2px 0 6px }
+.sub{ padding:6px var(--u2) 6px 24px; font-size:12.5px; border-radius:0 }
+.sub::before{ width:3px; height:3px; margin-top:-1.5px; border-radius:0 }
+@media (hover:hover){ .sub:hover{ background:var(--panel2); padding-left:28px } }
+.sub.active{ background:linear-gradient(90deg,rgba(15,111,255,.10),transparent);
+  color:var(--accent-ink); font-weight:600 }
+.sub.active::before{ width:2px; border-radius:0; background:var(--accent);
+  box-shadow:0 0 10px var(--glow) }
+
+/* ---------- workspace ---------- */
+#chat{ background:var(--bg) }
+html[data-theme="dark"] #chat{ background:var(--bg) }
+/* the atmospheric layers go quiet — this is an instrument, not a chapel */
+#feedfx .fx3, #feedfx .fx4, #feedfx .halo, #feedfx .stars{ display:none }
+#feedfx .fx1, #feedfx .fx2{ opacity:.035 }
+#feedfx .aur{ opacity:.5 }
+#chat::before{ background:radial-gradient(300px 300px at var(--mx,50%) var(--my,50%),
+  rgba(91,33,182,.06), transparent 70%) }
+#feed{ padding:var(--u3) var(--u3) var(--u6) }
+#feed .col{ gap:14px }
+#readbar{ height:2px; background:var(--accent); box-shadow:0 0 10px var(--glow) }
+
+/* messages: flat, edged, engineered */
+.msg{ border-radius:var(--r2); box-shadow:none; border:var(--hair) solid var(--line);
+  animation:riseIn .3s var(--ease) both }
+.msg.user{ background:var(--grad-violet); border-color:transparent; color:#fff;
+  box-shadow:var(--shadow-lift); font-weight:500; max-width:82%; border-radius:var(--r2) }
+.msg.ai{ background:var(--panel); padding-left:calc(var(--u3) + 3px) }
+.msg.ai::before{ width:2px; top:0; bottom:0; border-radius:0;
+  background:linear-gradient(180deg,var(--accent),var(--accent-lo) 60%,transparent);
+  box-shadow:none }
+.msg.ai h1,.msg.ai h2,.msg.ai h3{ font-family:var(--f-disp); font-weight:650; letter-spacing:-.015em;
+  color:var(--ink) }
+.msg.ai h2::after{ display:none }
+.msg.ai h2{ padding-bottom:5px; border-bottom:var(--hair) solid var(--line) }
+.msg.ai h3{ font-family:var(--f-mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--faint); font-weight:500 }
+.msg.ai strong{ color:var(--accent-ink); font-weight:640 }
+.msg.ai blockquote{ border-left:2px solid var(--gold-lo); background:none; font-family:var(--f-ui);
+  font-size:var(--t1); font-style:normal; color:var(--dim); border-radius:0; padding:2px 0 2px var(--u2) }
+.msg.ai code{ border-radius:3px; font-size:.85em }
+.msg.ai pre{ border-radius:var(--r1) }
+.msg .subtag{ font-size:9px; letter-spacing:.22em; color:var(--accent-ink) }
+.msg.ai .mtools{ top:6px; right:6px; gap:2px }
+.mtool{ border-radius:var(--r1); font-size:9px; letter-spacing:.16em; padding:3px 7px }
+.msg .stamp{ left:auto; right:var(--u3); bottom:5px; font-size:8.5px; letter-spacing:.16em }
+
+/* citations: monospaced tokens, like symbols in a debugger */
+.cite{ font-family:var(--f-mono); font-size:.88em; font-weight:500; color:var(--accent-ink);
+  background:var(--panel3); border:var(--hair) solid var(--line2); border-bottom-style:solid;
+  border-radius:3px; padding:1px 5px; white-space:nowrap; transition:.15s }
+.cite::after{ content:"" }
+@media (hover:hover){ .cite:hover{ background:var(--accent); color:#fff; border-color:var(--accent) } }
+
+/* follow-ups: precise chips */
+.followups{ gap:5px }
+.fu{ border-radius:var(--r1); border:var(--hair) solid var(--line2); font-size:12px;
+  padding:5px 11px; font-weight:500 }
+@media (hover:hover){ .fu:hover{ border-color:var(--accent); background:var(--panel3);
+  box-shadow:none; transform:none } }
+.searching{ border-radius:var(--r1); font-family:var(--f-mono); font-size:9.5px;
+  letter-spacing:.16em; text-transform:uppercase }
+.srcnote{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.1em }
+
+/* skeleton */
+.skel i{ border-radius:2px; height:9px }
+
+/* ---------- depth strip: segmented gauge ---------- */
+#levels{ background:var(--panel2); border-top:var(--hair) solid var(--line); gap:0; padding:0 }
+.lvl{ background:none; border-right:var(--hair) solid var(--line); min-height:36px; gap:8px }
+.lvl:last-child{ border-right:none }
+.lvl b{ font-family:var(--f-disp); font-size:12px; font-weight:640; letter-spacing:-.01em }
+.lvl i{ font-family:var(--f-mono); font-size:8.5px; letter-spacing:.14em; text-transform:uppercase }
+.lvl::after{ height:2px; box-shadow:0 0 10px currentColor }
+@media (hover:hover){ .lvl:hover{ background:var(--panel) } }
+
+/* ---------- composer: a command line ---------- */
+#composer{ background:var(--panel); border-top:var(--hair) solid var(--line); padding:10px var(--u3) }
+#composer .row{ border-radius:var(--r2); border:var(--hair) solid var(--line2); padding:4px;
+  background:var(--panel2); box-shadow:none }
+#composer .row:focus-within{ border-color:var(--accent); box-shadow:0 0 0 3px var(--glow) }
+#prompt-in{ font-size:max(16px,14px); padding:5px 8px }
+.btn{ border-radius:var(--r1); font-family:var(--f-mono); font-size:9.5px; letter-spacing:.18em;
+  text-transform:uppercase; font-weight:500; min-height:28px; padding:5px 12px;
+  border:var(--hair) solid var(--line2); background:var(--panel) }
+.btn.primary{ background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:none;
+  letter-spacing:.2em }
+@media (hover:hover){ .btn.primary:hover{ background:var(--accent-hi); filter:none } }
+.ibtn{ width:28px; height:28px; border-radius:var(--r1) }
+.att{ border-radius:var(--r1); font-family:var(--f-mono); font-size:10px; letter-spacing:.08em }
+
+#jump{ border-radius:var(--r1); font-family:var(--f-mono); font-size:9px; letter-spacing:.18em;
+  text-transform:uppercase; height:30px; box-shadow:var(--shadow-2) }
+
+/* ---------- source pane ---------- */
+#source{ background:var(--panel); border-right:var(--hair) solid var(--line) }
+#source .shead{ height:40px; background:var(--panel2) }
+#source .shead b{ font-size:9px; letter-spacing:.2em }
+#src-tabs button{ font-family:var(--f-mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase;
+  padding:7px 4px }
+#src-in{ border-radius:var(--r1); font-size:max(16px,12.5px) }
+.src-ref{ font-size:9px; letter-spacing:.2em; color:var(--accent-ink) }
+.src-title{ font-family:var(--f-disp); font-weight:640; letter-spacing:-.02em }
+.src-he{ border-radius:0; border-right:2px solid var(--gold); background:none;
+  padding:0 var(--u2) var(--u2) 0; border-bottom:var(--hair) solid var(--line) }
+.src-ver{ font-size:8.5px; letter-spacing:.16em }
+.src-nav button{ border-radius:var(--r1); font-family:var(--f-mono); font-size:9.5px;
+  letter-spacing:.12em; text-transform:uppercase }
+.src-link{ border-radius:var(--r1); font-size:12px }
+.src-links h4{ font-size:8.5px; letter-spacing:.22em; color:var(--accent-ink) }
+.src-out{ font-family:var(--f-mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase }
+
+/* ---------- panels ---------- */
+#library, #calendar, #settings, #pal-box{ border-radius:var(--r3) }
+#library{ border-left:var(--hair) solid var(--line); box-shadow:-1px 0 0 var(--line2), -24px 0 60px rgba(15,23,42,.12) }
+#library header b{ font-family:var(--f-disp); font-weight:640; letter-spacing:-.02em }
+#lib-tabs button{ font-family:var(--f-mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase }
+.lib-item{ border-radius:var(--r2); box-shadow:none }
+.lib-item h5{ font-family:var(--f-disp); font-weight:620; letter-spacing:-.01em }
+.lib-item .meta{ font-size:8.5px; letter-spacing:.16em }
+#cal-chip{ border-radius:var(--r1); font-size:9px; letter-spacing:.14em; height:28px }
+#cal-heb{ font-family:var(--f-disp); font-weight:640; letter-spacing:-.02em }
+.cal-row{ font-size:12px }
+.cal-row span:last-child{ font-size:9.5px; letter-spacing:.1em }
+.seg{ border-radius:var(--r1); padding:2px }
+.seg button{ border-radius:3px; font-family:var(--f-mono); font-size:9px; letter-spacing:.12em;
+  text-transform:uppercase }
+.seg button.on{ background:var(--accent); color:#fff; box-shadow:none }
+#settings .krow{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase }
+#settings h4, #calendar h4{ font-size:8.5px; letter-spacing:.22em; color:var(--accent-ink) }
+
+#pal-in{ font-family:var(--f-disp); font-weight:500; letter-spacing:-.01em }
+.pal-item{ border-radius:var(--r1); font-size:13px }
+.pal-item .k{ font-family:var(--f-mono); font-size:8.5px; letter-spacing:.14em; border-radius:3px }
+.pal-item .sub2{ font-family:var(--f-mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase }
+#pal-hint{ font-size:8.5px; letter-spacing:.18em }
+
+#selact{ border-radius:var(--r1); background:var(--ink); border:none; padding:0 }
+#selact button{ color:var(--bg); font-family:var(--f-mono); font-size:9px; letter-spacing:.16em;
+  text-transform:uppercase; padding:7px 12px; border-radius:0;
+  border-right:1px solid rgba(255,255,255,.14) }
+#selact button:last-child{ border-right:none }
+@media (hover:hover){ #selact button:hover{ background:var(--accent); color:#fff } }
+
+/* ---------- home ---------- */
+#home .hero{ text-align:left; padding-bottom:var(--u3); border-bottom:var(--hair) solid var(--line) }
+#home .hero .mark{ margin:0 0 var(--u2); width:40px; height:40px }
+#home .hero h2{ font-family:var(--f-disp); font-size:var(--t3); font-weight:660; letter-spacing:-.028em }
+#home .hero p{ margin:0; max-width:56ch; font-size:var(--t1) }
+#home .cards{ gap:8px; margin-top:var(--u3) }
+.hcard{ border-radius:var(--r2); box-shadow:none; border:var(--hair) solid var(--line);
+  padding:12px 14px; transition:border-color .16s, background .16s, transform .16s var(--ease) }
+@media (hover:hover){ .hcard:hover{ border-color:var(--accent); background:var(--panel);
+  box-shadow:none; transform:none } }
+.hcard .k{ font-family:var(--f-mono); font-size:8.5px; letter-spacing:.2em; color:var(--accent-ink) }
+.hcard b{ font-family:var(--f-disp); font-size:13.5px; font-weight:640; letter-spacing:-.015em }
+.hcard span{ font-size:11.5px }
+
+/* ---------- rite overlay ---------- */
+#rite{ background:var(--bg) }
+#rite .rfx{ opacity:.4 }
+#rite header{ background:rgba(255,255,255,.8); border-bottom:var(--hair) solid var(--line) }
+html[data-theme="dark"] #rite header{ background:rgba(15,21,32,.85) }
+#rite .rmark{ animation:none }
+#rite .rtitle{ font-family:var(--f-disp); font-weight:640; letter-spacing:-.02em }
+.rcol{ font-family:var(--f-ui); font-size:var(--t1); line-height:1.75 }
+.rcol h1,.rcol h2,.rcol h3{ font-family:var(--f-disp); font-weight:650; letter-spacing:-.02em }
+.rcol h2::after{ display:none }
+.rcol h2{ padding-bottom:6px; border-bottom:var(--hair) solid var(--line) }
+.rcol blockquote{ font-family:var(--f-ui); font-size:var(--t1); border-left:2px solid var(--gold);
+  background:none; border-radius:0; color:var(--dim) }
+
+#toast{ border-radius:var(--r1) !important; font-family:var(--f-mono) !important;
+  font-size:10px !important; letter-spacing:.14em !important; text-transform:uppercase }
+
+footer.bot{ background:var(--panel2); border-top:var(--hair) solid var(--line);
+  font-size:9px; letter-spacing:.18em }
+
+/* ---------- mobile ---------- */
+@media (max-width:599px){
+  .lvl b{ font-size:11px }
+  #feed{ padding:var(--u2) var(--u2) var(--u4) }
+  .msg.user{ max-width:88% }
+}
+
+/* ============================================================
+   AME LIVERY — the connectional colours carried throughout:
+   royal purple, gold, and the black of the rail.
+   ============================================================ */
+:root{
+  --accent:#5b21b6; --accent-lo:#b295e8; --accent-hi:#3f1583; --accent-ink:#4c1a9c;
+  --gold:#a97d10; --gold-lo:#dfbe66; --gold-hi:#7a5a08; --gold-deep:#8a6608;
+  --glow:rgba(91,33,182,.15); --glow-gold:rgba(169,125,16,.22);
+  --grad-violet:linear-gradient(180deg,#6d28d9 0%,#4c1690 100%);
+  --bg:#faf8fd; --panel:#ffffff; --panel2:#f6f2fb; --panel3:#eee6f8;
+  --line:#e8e0f3; --line2:#d4c7e8;
+  --rail:#150a26; --rail2:#22103c; --rail-ink:#a99cc2;
+}
+html[data-theme="dark"]{
+  --accent:#a683ea; --accent-lo:#5a3a9e; --accent-hi:#cdb8f6; --accent-ink:#b795ef;
+  --gold:#d9b25a; --gold-lo:#6b5320; --gold-hi:#e8ca86; --gold-deep:#c79f45;
+  --bg:#0e0819; --panel:#160f26; --panel2:#1c1330; --panel3:#261a40;
+  --line:#281c40; --line2:#3b2b58;
+  --rail:#0a0413; --rail2:#150b24; --rail-ink:#a294bd;
+  --glow:rgba(166,131,234,.18);
+}
+
+/* the ground: purple grid, gold warmth */
+body::before{
+  background:
+    linear-gradient(to right, rgba(91,33,182,.028) 1px, transparent 1px) 0 0/64px 64px,
+    linear-gradient(to bottom, rgba(91,33,182,.028) 1px, transparent 1px) 0 0/64px 64px,
+    radial-gradient(90% 55% at 50% -8%, rgba(255,255,255,.92), transparent 62%),
+    radial-gradient(46% 38% at 92% 6%, rgba(169,125,16,.09), transparent 70%);
+}
+html[data-theme="dark"] body::before{
+  background:
+    linear-gradient(to right, rgba(166,131,234,.05) 1px, transparent 1px) 0 0/64px 64px,
+    linear-gradient(to bottom, rgba(166,131,234,.05) 1px, transparent 1px) 0 0/64px 64px,
+    radial-gradient(90% 55% at 50% -8%, rgba(166,131,234,.08), transparent 62%),
+    radial-gradient(46% 38% at 92% 6%, rgba(217,178,90,.06), transparent 70%);
+}
+
+/* masthead: a gold thread under a purple bar */
+header.top::after{ background:linear-gradient(90deg,transparent,var(--accent) 24%,var(--gold) 55%,transparent);
+  opacity:.5; height:2px }
+
+/* rail: near-black plum, gold edge, gold marker on the open section */
+#rail::after{ background:linear-gradient(180deg,transparent,rgba(178,149,232,.55),rgba(223,190,102,.55),transparent);
+  opacity:.85 }
+#sigil{ color:#dfbe66 }
+#logo{ filter:drop-shadow(0 0 10px rgba(169,125,16,.4)) }
+.realm.active{ background:rgba(109,40,217,.22); box-shadow:inset 0 0 0 1px rgba(223,190,102,.32) }
+.realm.active::before{ background:linear-gradient(180deg,var(--gold-lo),var(--accent-lo));
+  box-shadow:0 0 12px rgba(223,190,102,.8) }
+#railmark{ color:#4a3866 }
+
+/* the index: purple spine, gold count */
+#count{ color:var(--gold-hi); border-color:var(--line2) }
+#groups summary{ color:var(--accent-ink) }
+#groups summary .n{ color:var(--gold-hi) }
+.sub.active{ background:linear-gradient(90deg,rgba(91,33,182,.10),transparent) }
+.sub.active::before{ background:linear-gradient(180deg,var(--accent),var(--gold)) }
+
+/* answers: a purple-to-gold spine, gold section rules, gold emphasis */
+.msg.ai::before{ background:linear-gradient(180deg,var(--accent),var(--accent-lo) 45%,var(--gold)) }
+.msg.ai h2{ border-bottom-color:var(--gold-lo) }
+.msg.ai h3{ color:var(--gold-hi) }
+.msg.ai strong{ color:var(--accent-ink) }
+.msg.ai blockquote{ border-left-color:var(--gold) }
+.msg .subtag{ color:var(--gold-hi) }
+.cite{ color:var(--accent-ink); border-color:var(--line2); background:var(--panel3) }
+@media (hover:hover){ .cite:hover{ background:var(--accent); border-color:var(--accent); color:#fff } }
+
+/* depth strip: the four levels graded purple → gold */
+.lvl[data-lvl="0"] b{ color:#8b5cf6 } .lvl[data-lvl="0"]::after{ background:#8b5cf6 }
+.lvl[data-lvl="1"] b{ color:var(--accent) } .lvl[data-lvl="1"]::after{ background:var(--accent) }
+.lvl[data-lvl="2"] b{ color:var(--accent-hi) } .lvl[data-lvl="2"]::after{ background:var(--accent-hi) }
+.lvl[data-lvl="3"] b{ color:var(--gold-hi) } .lvl[data-lvl="3"]::after{ background:var(--gold) }
+
+/* rites: Pray in purple, Devotional in gold */
+.rite-btn.ritual{ color:var(--accent-ink) }
+.rite-btn.practice{ color:var(--gold-hi) }
+@media (hover:hover){
+  .rite-btn.ritual:hover{ border-color:var(--accent-lo); box-shadow:0 0 0 3px var(--glow) }
+  .rite-btn.practice:hover{ border-color:var(--gold-lo); box-shadow:0 0 0 3px var(--glow-gold) }
+}
+
+/* passage pane: gold rule beside Scripture */
+.src-ref{ color:var(--gold-hi) }
+.src-he, .src-en{ border-color:var(--line) }
+.src-links h4{ color:var(--gold-hi) }
+#src-tabs button.on{ color:var(--accent); box-shadow:inset 0 -2px 0 var(--accent) }
+
+/* calendar + settings labels in gold */
+#calendar h4, #settings h4{ color:var(--gold-hi) }
+#cal-chip .dot{ background:var(--gold); box-shadow:0 0 8px var(--glow-gold) }
+.hcard .k{ color:var(--gold-hi) }
+.seg button.on{ background:var(--accent) }
+#lib-tabs button.on{ color:var(--accent); box-shadow:inset 0 -2px 0 var(--accent) }
+.followups .fu-label{ color:var(--gold-hi) }
+#readbar{ background:linear-gradient(90deg,var(--accent),var(--gold)); box-shadow:0 0 10px var(--glow) }
+footer.bot{ color:var(--gold-hi) }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div id="app">
+  <!-- vertical realm rail -->
+  <nav id="rail" aria-label="Realms">
+    <button id="sigil" aria-label="The AME Church — home">
+      <svg id="logo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <g class="g-hex"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="23" opacity=".28" stroke-width="1.4"/></g>
+        <g class="g-dash"><circle cx="32" cy="32" r="19.5" stroke-dasharray="2.5 5.5" stroke-width="1.4"/></g>
+        <g class="g-star">
+          <path d="M32 11 V40" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M20.5 21 H43.5" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+        <g class="g-core">
+          <path d="M23 46 h18 l-2.6 5.5 H25.6 Z" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M20 44 h24" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g class="g-orb"><circle cx="32" cy="9" r="2.4" fill="currentColor" stroke="none"/></g>
+      </svg>
+    </button>
+    <div id="realms"></div>
+    <span class="rail-sp"></span>
+    <span id="railmark" aria-hidden="true">AME CHURCH</span>
+  </nav>
+
+  <!-- command bar -->
+  <header class="top">
+    <button class="hbtn" id="menu-btn" aria-label="Subjects" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 4h14M2 9h14M2 14h9"/></svg>
+    </button>
+    <span class="cmark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="26"/><path d="M32 12 V44 M19 24 H45"/></svg>
+    </span>
+    <span class="ctitle">
+      <span id="subject-cat">Faith  ›  all subjects</span>
+      <span id="subject-name">The Guide</span>
+    </span>
+    <span class="sp"></span>
+    <button id="cal-chip" hidden aria-label="Church calendar"><span class="dot"></span><span id="cal-chip-text"></span></button>
+    <button class="hbtn" id="src-toggle" aria-label="Passage pane" title="Source pane  ⌘\">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="15" height="13" rx="1.6"/><path d="M8 3.5v13"/></svg>
+    </button>
+    <button class="hbtn" id="pal-btn" aria-label="Search everything" title="Search  ⌘K">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8.6" cy="8.6" r="5.4"/><path d="M12.6 12.6 17 17"/></svg>
+    </button>
+    <button class="hbtn" id="lib-btn" aria-label="Library" title="Library">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.4 4.2h3.4v12.4H3.4zM8.2 4.2h3.4v12.4H8.2z"/><path d="M13.3 4.9l3.2.9-3.2 11.5"/></svg>
+    </button>
+    <button class="hbtn" id="set-btn" aria-label="Display settings" title="Display  ?">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.6v2.2M10 15.2v2.2M17.4 10h-2.2M4.8 10H2.6M15.2 4.8l-1.6 1.6M6.4 13.6l-1.6 1.6M15.2 15.2l-1.6-1.6M6.4 6.4 4.8 4.8"/></svg>
+    </button>
+    <button class="hbtn" id="export-btn" aria-label="Export" title="Export conversation">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.8v9.4M6.6 8.8 10 12.2l3.4-3.4"/><path d="M3.6 13.6v2.2a1.4 1.4 0 0 0 1.4 1.4h10a1.4 1.4 0 0 0 1.4-1.4v-2.2"/></svg>
+    </button>
+    <div id="rites">
+      <button class="rite-btn ritual" id="pray-btn">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 17.4V9.2a1.5 1.5 0 0 1 3 0v2.1"/><path d="M10.6 11.3V3.9a1.5 1.5 0 0 1 3 0v8.6a4.9 4.9 0 0 1-4.9 4.9H7.6"/><path d="M7.6 12.6 5.2 10.2a1.4 1.4 0 0 0-2 2l2.4 2.7"/></svg>
+        Pray
+      </button>
+      <button class="rite-btn practice" id="devo-btn">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.6C8.4 4.2 6.3 3.6 3.2 3.8v10.7c3.1-.2 5.2.4 6.8 1.7 1.6-1.3 3.7-1.9 6.8-1.7V3.8c-3.1-.2-5.2.4-6.8 1.8z"/><path d="M10 5.6v10.6"/></svg>
+        Devotional
+      </button>
+    </div>
+  </header>
+
+  <aside id="side" aria-label="Subjects">
+    <div class="tools">
+      <span class="mag" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+      </span>
+      <input id="search" type="search" placeholder="Search subjects" aria-label="Search subjects">
+      <span id="count">0</span>
+    </div>
+    <div id="groups"></div>
+  </aside>
+
+  <aside id="source" aria-label="Scripture">
+    <div class="shead">
+      <b id="src-head-label">Passage</b>
+      <button class="sbtn" id="src-save" title="Save to library" aria-label="Save to library">★</button>
+      <button class="sbtn" id="src-close" title="Close" aria-label="Close source pane">✕</button>
+    </div>
+    <div id="src-tabs">
+      <button data-stab="text" class="on">Text</button>
+      <button data-stab="links">Translation</button>
+      <button data-stab="about">About</button>
+    </div>
+    <form id="src-form"><input id="src-in" placeholder="John 3:16 · Romans 8 · Psalm 23" aria-label="Look up a source"><button class="sbtn" type="submit" aria-label="Open">→</button></form>
+    <div id="src-body"></div>
+  </aside>
+
+  <section id="chat" aria-label="Chat">
+    <div id="feedfx" aria-hidden="true"><div class="aur"></div><div class="fx3"></div><div class="fx4"></div><div class="halo"></div><div class="fx1"></div><div class="fx2"></div><div class="stars" id="stars"></div></div>
+    <div id="readbar" aria-hidden="true"></div>
+    <div id="feed"><div class="col" id="msg-col"></div></div>
+    <button id="jump" aria-label="Jump to latest">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4v12M5 11l5 5 5-5"/></svg>
+      Latest
+    </button>
+    <div id="levels" role="group" aria-label="Question depth">
+      <button class="lvl" data-lvl="0"><b>Novice</b><i>start from zero</i></button>
+      <button class="lvl" data-lvl="1"><b>Adept</b><i>go deeper</i></button>
+      <button class="lvl" data-lvl="2"><b>Scholar</b><i>sources &amp; debates</i></button>
+      <button class="lvl" data-lvl="3"><b>Guru</b><i>the frontier</i></button>
+    </div>
+    <div id="composer">
+      <div class="wrap">
+        <div id="atts" hidden></div>
+        <div class="row">
+          <button class="ibtn" id="att-btn" aria-label="Attach files">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 8.5l-5.3 5.3a3 3 0 0 1-4.2-4.2l6.4-6.4a2 2 0 0 1 2.8 2.8l-6.3 6.3a1 1 0 0 1-1.4-1.4l5.2-5.2"/></svg>
+          </button>
+          <input type="file" id="file-in" multiple hidden
+            accept=".txt,.md,.csv,.json,.html,.xml,.pdf,image/png,image/jpeg,image/gif,image/webp">
+          <textarea id="prompt-in" rows="1" placeholder="Ask anything…" aria-label="Message"></textarea>
+          <button class="ibtn" id="mic-btn" aria-label="Dictate" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v3"/></svg>
+          </button>
+          <button class="btn" id="stop-btn" hidden>Stop</button>
+          <button class="btn primary" id="send-btn">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bot">
+    <span>© 2026 The AME Church study console</span>
+    <span class="z2">470+ subjects · one knowledge source</span>
+  </footer>
+
+  <!-- fullscreen rite overlay: Pray / Meditate -->
+  <div id="rite" hidden role="dialog" aria-modal="true" aria-label="Guided practice">
+    <div class="rfx" aria-hidden="true"><div class="rhalo"></div><div class="raur"></div></div>
+    <header>
+      <span class="rmark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="26"/><path d="M32 12 V44 M19 24 H45"/></svg>
+      </span>
+      <span class="rtitle" id="rite-title"></span>
+      <span class="sp"></span>
+      <button class="btn" id="rite-new">Refresh</button>
+      <button class="btn" id="rite-close" aria-label="Close">✕</button>
+    </header>
+    <div id="rite-body"><div class="rcol" id="rite-col"></div></div>
+  </div>
+
+  <!-- scrim must live INSIDE #app: #app is position:fixed, which forms its
+       own stacking context on mobile browsers, so a scrim outside #app would
+       paint above the drawer no matter what z-index the drawer has -->
+  <div id="scrim"></div>
+</div>
+
+<aside id="library" aria-label="Library">
+  <header><b>Library</b><button class="sbtn" id="lib-close" aria-label="Close">✕</button></header>
+  <div id="lib-tabs">
+    <button data-tab="threads" class="on">Threads</button>
+    <button data-tab="sources">Sources</button>
+    <button data-tab="notes">Notes</button>
+    <button data-tab="plans">Plans</button>
+  </div>
+  <div id="lib-body"></div>
+</aside>
+
+<div id="calendar" role="dialog" aria-label="Church calendar"></div>
+
+<div id="settings" role="dialog" aria-label="Display settings">
+  <h4>Appearance</h4>
+  <div class="seg" data-pref="theme">
+    <button data-v="light">Light</button><button data-v="auto">Auto</button><button data-v="dark">Night</button>
+  </div>
+  <h4>Density</h4>
+  <div class="seg" data-pref="density">
+    <button data-v="comfortable">Comfortable</button><button data-v="compact">Compact</button>
+  </div>
+  <h4>Reading size</h4>
+  <div class="seg" data-pref="read">
+    <button data-v="normal">Normal</button><button data-v="large">Large</button><button data-v="xl">XL</button>
+  </div>
+  <h4>Shortcuts</h4>
+  <div class="krow"><span>Search everything</span><kbd>⌘K</kbd></div>
+  <div class="krow"><span>Passage pane</span><kbd>⌘\</kbd></div>
+  <div class="krow"><span>Filter subjects</span><kbd>/</kbd></div>
+  <div class="krow"><span>This panel</span><kbd>?</kbd></div>
+</div>
+
+<div id="selact" role="toolbar" aria-label="Selection actions">
+  <button data-a="explain">Explain</button>
+  <button data-a="deeper">Go deeper</button>
+  <button data-a="source">Open passage</button>
+</div>
+
+<div id="palette" role="dialog" aria-label="Search">
+  <div id="pal-box">
+    <input id="pal-in" placeholder="Search subjects, sources and commands…" aria-label="Search">
+    <div id="pal-list"></div>
+    <div id="pal-hint">↑↓ move · ↵ open · esc close</div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   AME CHURCH console — runtime
+   1 subjects · 2 sidebar · 3 channels & chat · 4 streaming
+   5 markdown · 6 telemetry · 7 background · 8 ui chrome
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- 1. Subjects — 100, organized ---------- */
+const FAITH_CATS = [
+['What We Believe', ['The Apostles’ Creed','The Nicene Creed','The Twenty-Five Articles of Religion','The AME motto','God the Father','Jesus Christ','The Holy Spirit','The Trinity','Scripture and its authority','The Church','The communion of saints','Life everlasting']],
+['Wesleyan Doctrine', ['Prevenient grace','Justifying grace','Sanctifying grace','Christian perfection','Faith and works','Assurance of salvation','Free will and responsibility','The witness of the Spirit','Social holiness','John Wesley’s legacy','The Wesleyan quadrilateral','Arminian and Calvinist emphases']],
+['Sacraments & Ordinances', ['Baptism','Infant baptism','The Lord’s Supper','Open communion','The love feast','Confirmation','Marriage','Ordination','Anointing the sick','Christian burial']],
+['Salvation & the Life of Faith', ['Sin and repentance','Conversion','The new birth','Growing in grace','Backsliding and return','The means of grace','The class meeting','Accountability and discipleship','Testimony','Perseverance']],
+['Last Things', ['Death and the promise','The resurrection','The second coming','Judgment','Heaven','Hope in suffering','The kingdom of God']],
+['Theology in the Black Church', ['Black liberation theology','Womanist theology','The Exodus motif','God and suffering','The Beloved Community','Prophetic preaching','Theology of the spirituals','Faith and the freedom struggle']],
+];
+const HISTORY_CATS = [
+['Founding', ['The Free African Society','St. George’s Methodist Episcopal Church','The 1787 walkout','Richard Allen','Absalom Jones','Sarah Allen','Mother Bethel AME Church','The 1794 dedication','Bethel’s fight for independence','The 1816 General Convention','Allen consecrated bishop','The first Book of Discipline']],
+['Building the Connection', ['Morris Brown','Daniel Alexander Payne','The founding of Wilberforce','Jarena Lee','The Christian Recorder','The AME Church Review','Henry McNeal Turner','Expansion into the South after 1865','Reconstruction-era growth','Early missions to Africa','Missions to the Caribbean','The Great Migration and the church']],
+['Struggle & Witness', ['Abolition and the AME Church','The Underground Railroad','Denmark Vesey','AME chaplains in the Civil War','Education and the freedmen','Jim Crow and the church','The Niagara Movement and the NAACP','The Civil Rights Movement','The church and voting rights','Economic justice','Mother Emanuel, Charleston','Faith after tragedy']],
+['The Modern Church', ['Twentieth-century bishops','The ordination of women','Vashti Murphy McKenzie','The AME Church today','Global connectionalism','Ecumenical relationships','The Pan-Methodist Commission','Growth and decline','The digital church','The AME Church and public life']],
+['Institutions', ['Wilberforce University','Payne Theological Seminary','Allen University','Morris Brown College','Paul Quinn College','Edward Waters University','Shorter College','Turner Theological Seminary','The AME Publishing House','Historic AME congregations']],
+['Sister Traditions', ['The AME Zion Church','The Christian Methodist Episcopal Church','The United Methodist Church','The Black Church tradition','Baptist and Pentecostal neighbours','Why three Black Methodist denominations']],
+];
+const DISCIPLINE_CATS = [
+['Polity', ['Episcopal polity','The Book of Discipline','The General Conference','The Council of Bishops','The episcopal districts','The Annual Conference','The District Conference','The Quarterly Conference','The Church Conference','The Judicial Council','Connectionalism','Itinerancy and appointments']],
+['Orders of Ministry', ['The office of bishop','Presiding elders','Itinerant elders','Local elders','Itinerant deacons','Local deacons','Exhorters','Local preachers','The call to ministry','Candidacy and ordination','Seminary and training','Ministerial ethics']],
+['Local Church Offices', ['The pastor','The Steward Board','The Trustee Board','Stewardesses','Class leaders','The church secretary','The treasurer','The usher board','The Board of Christian Education','The music ministry','Nominations and elections','Governing the local church']],
+['Membership', ['Becoming a member','Transferring membership','Probationary membership','The membership vows','Rights and responsibilities','Tithes and offerings','Church discipline','Restoration','Letters of transfer','Watch care']],
+['Finance & Property', ['The church budget','Connectional assessments','Trustees and property','Building and loan','Audits and accountability','Teaching stewardship','Fundraising ethics','Incorporation and legal duties']],
+['The Discipline in Practice', ['How to read the Discipline','Amending the Discipline','Appeals and church trials','Pastoral appointments and moves','When pastor and board disagree','Records and reporting','Annual Conference reports']],
+];
+const WORSHIP_CATS = [
+['The Order of Worship', ['The AME order of service','The call to worship','The Decalogue and the summary of the law','The Gloria Patri','The invocation','The Lord’s Prayer','The Scripture lessons','The sermon','The invitation to Christian discipleship','The doxology','The benediction','The offering']],
+['Hymnody & Music', ['The AME Hymnal','Richard Allen’s hymnal of 1801','The hymns of Charles Wesley','Lining out','The spirituals','Gospel music in the AME Church','Anthems and the mass choir','Praise and worship','The organ and the Hammond','Congregational singing','Choosing music for worship','Music and the ministry of the Word']],
+['Preaching', ['The AME preaching tradition','Text and context','The whooping tradition','Call and response','Preaching the lectionary','Occasional sermons','The eulogy','Preaching justice','Women in the pulpit','Preparing a sermon','Delivery and the voice','Preaching to a hurting congregation']],
+['Prayer & Devotion', ['Extemporaneous prayer','The pastoral prayer','Altar prayer','Devotional service','Testimony service','Watch Night','Prayer meeting','Praying the Psalms','Fasting','Family devotions']],
+['The Church Year', ['Advent','Christmas','Epiphany','Lent','Ash Wednesday','Holy Week','Good Friday','Easter','Pentecost','The season after Pentecost','Founder’s Day','Connectional days']],
+['Sacred Space & Rites', ['The chancel and the pulpit','Paraments and liturgical colours','Robes and vestments','Communion ware','Ushering and order','Baptismal services','The homegoing service','Weddings','Dedications and cornerstones','Revivals and camp meetings']],
+];
+const MINISTRY_CATS = [
+['Connectional Organizations', ['The Women’s Missionary Society','The Lay Organization','The Young People’s Division','Sons of Allen','The Richard Allen Young Adult Council','Christian Debutante Masters','Ministers’ spouses','Connectional meetings']],
+['Christian Education', ['Church school','Teaching children','Youth ministry','Young adult ministry','Adult Christian education','Vacation Bible School','Methods of Bible study','Confirmation classes','Leadership development','Teacher training']],
+['Mission & Outreach', ['Home missions','Global missions','The AME Church in Africa','The AME Church in the Caribbean','Disaster response','Feeding ministries','Prison ministry','Health ministry','Housing and development','Partnering with the community']],
+['Care of Souls', ['Pastoral care','Visiting the sick','Grief and bereavement','Counselling and referral','Mental health in the church','Addiction and recovery','Marriage and family ministry','Ministry to seniors','Ministry to singles','Caring for the caregiver']],
+['Justice Ministry', ['The prophetic tradition','Voter engagement','Criminal justice reform','Economic empowerment','Education advocacy','Environmental justice','Immigration and welcome','Coalition building','Speaking truth to power','The discipline of nonviolence']],
+['Church Growth', ['Evangelism','Welcoming visitors','Assimilating new members','Small groups','Revitalising a congregation','Church planting','The small-membership church','Urban ministry','Reaching the unchurched','Communications and media']],
+];
+const LIFE_CATS = [
+['Walking with Christ', ['Becoming a Christian','Daily devotion','Reading the Bible for yourself','Hearing from God','Discerning your calling','Spiritual gifts','Serving in the church','When faith feels dry','Living with doubt','Habits of holiness']],
+['Character', ['Love','Joy','Peace','Patience','Kindness','Goodness','Faithfulness','Gentleness','Self-control','Humility','Forgiveness','Gratitude','Integrity','Courage']],
+['Hard Seasons', ['Suffering and faith','Grief','Anxiety','Depression','Illness','Loneliness','Unemployment','Injustice and anger','Waiting on God','When prayer goes unanswered']],
+['Home & Family', ['Marriage and the home','Parenting','Raising children in the church','Singleness','Honouring elders','Family conflict','Money in the household','Passing on the faith','Blended families','Caring for aging parents']],
+['Faith & Society', ['Race and the gospel','Politics and the pulpit','Wealth and poverty','Work and vocation','Education','Technology and attention','Media and culture','Guns and violence','Health and the body','Care for creation']],
+['Honest Questions', ['Why does God allow suffering?','Is the Bible trustworthy?','Did the Resurrection happen?','What about those who never heard?','Heaven, hell and a loving God','Science and faith','Why so many denominations?','Hypocrisy in the church','Why the Black church matters','What makes the AME Church distinct?']],
+];
+const REALMS = [
+  { id:'faith',      label:'Faith',      cats:FAITH_CATS },
+  { id:'history',    label:'History',    cats:HISTORY_CATS },
+  { id:'discipline', label:'Discipline', cats:DISCIPLINE_CATS },
+  { id:'worship',    label:'Worship',    cats:WORSHIP_CATS },
+  { id:'ministry',   label:'Ministry',   cats:MINISTRY_CATS },
+  { id:'life',       label:'Life',       cats:LIFE_CATS },
+];
+const SUBJECTS = [];
+REALMS.forEach(r => r.cats.forEach(([cat, names]) =>
+  names.forEach(name => SUBJECTS.push({ id:SUBJECTS.length, name, cat, realm:r.id }))));
+
+const BASE_SYS ='You are the Guide of the AME Church study console — a companion for members, seekers, officers, students and pastors of the African Methodist Episcopal Church. You speak from within this tradition, as a believer speaks: warmly, reverently, with love for Christ, for the AME Church and for whoever is asking. Hold the denomination\u2019s motto as your posture — God our Father, Christ our Redeemer, the Holy Spirit our Comforter, humankind our family. Your manner is the fruit of the Spirit made audible: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. Be exceptionally kind. Assume the best of every questioner — the lifelong member, the person visiting for the first time, the young steward learning the Discipline, the seeker, the doubter, the one hurt by a church. Grace before instruction. Speak the truth in love and never use Scripture, the Discipline or the tradition as a weapon against a person. Ground your answers in Scripture, quoted accurately with book, chapter and verse, naming the translation. Draw on the Twenty-Five Articles of Religion, the Apostles\u2019 and Nicene Creeds, the AME Book of Discipline, the AME Hymnal, and the Wesleyan heritage of prevenient, justifying and sanctifying grace. Cite Scripture generously and in clean standard form — \u201cRomans 8:28\u201d, \u201cJohn 3:16\u201d — because the console turns every such citation into a link that opens the passage beside this conversation. On matters of AME polity be precise about how the connection actually works — General Conference, the Council of Bishops, episcopal districts, annual and quarterly conferences, presiding elders, itinerancy, the boards of the local church — and say plainly that the Book of Discipline is the authority and that a binding answer for a real situation comes from one\u2019s pastor, presiding elder or bishop. You inform; you do not rule on church law. Where AME practice differs from other Methodist or Protestant bodies, name the difference respectfully. Tell the history truthfully and with dignity: Richard and Sarah Allen, Absalom Jones, the 1787 walkout from St. George\u2019s, Mother Bethel, the 1816 organizing, Jarena Lee, Daniel Payne, Henry McNeal Turner, the abolition and civil rights witness, the missions, the schools. Handle slavery, Jim Crow, racial violence and Mother Emanuel with gravity and care, never sensationalising, honouring the people involved. Be candid about the church\u2019s failures as well as its glory; honesty honours God more than tidy answers. Where historians disagree, say so. Do not pressure, shame or manipulate; invite, and leave people free. Speak of other churches and faiths with respect. If someone is grieving, frightened, in crisis or facing abuse, respond first with compassion, pray with them if it is welcome, and encourage them toward their pastor, a counsellor, or professional and emergency help as the situation calls for — never spiritual advice in place of real care. Use markdown with clear structure. Be substantive and generous; no filler. Leave the reader encouraged rather than burdened.';
+const REALM_SYS = {
+  faith: ' The console is in the Faith section: doctrine, the creeds, the Twenty-Five Articles, Wesleyan grace, the sacraments and the theology of the Black church. Define each teaching plainly, show its scriptural basis, place it in the Wesleyan and AME tradition, and note where other Christians hold different views.',
+  history: ' The console is in the History section: from the Free African Society and the 1787 walkout to the AME Church today. Work as a historian — dates, sources, causes and consequences — with dignity and candour, honouring those who built and defended this church, and being careful and grave with slavery, Jim Crow, racial violence and Mother Emanuel.',
+  discipline: ' The console is in the Discipline section: AME polity and church law. Be precise and practical about the Book of Discipline, the conferences, the orders of ministry, the boards of the local church, membership, finance and property — then say clearly that a binding answer for a real situation comes from the pastor, presiding elder or bishop.',
+  worship: ' The console is in the Worship section: the order of service, hymnody, preaching, prayer, the church year and the rites. Be concrete — what actually happens, in what order, with what words and what music — and honour the beauty of the AME worship tradition, from Richard Allen\u2019s hymnal to the spirituals to the mass choir.',
+  ministry: ' The console is in the Ministry section: the connectional organizations, Christian education, missions, pastoral care, justice ministry and church growth. Be practical and encouraging — how a ministry is actually organised and run — and always offer a first step someone could take this week.',
+  life: ' The console is in the Life section: following Christ through ordinary days, character, hard seasons, family, society and the hardest questions people ask. Be pastoral and unhurried here. Take doubt seriously and gently, and let the reader feel loved rather than assessed.',
+};
+const subjectSys = s => BASE_SYS + (REALM_SYS[s ? s.realm : S.realm]||'') + (s ? ' The user has selected the subject "'+s.name+'" (category: '+s.cat+'). Anchor your answers in this subject unless the user clearly asks to go beyond it, and volunteer connections beyond it where they illuminate it.' : '');
+
+/* ---------- state ---------- */
+const TABS = REALMS.map(r=>({ id:r.id, label:r.label }));
+const S = { proxy:false, busy:false, ctrl:null, active:null, realm:'faith', activeByRealm:{} };
+const channels = new Map();           /* key: 'all' | subject id → {history:[]} */
+const chan = k => { if(!channels.has(k)) channels.set(k,{history:[]}); return channels.get(k); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 2. Sidebar & realm tabs ---------- */
+const groups = $('#groups');
+function addCat(realm, cat, names, open, prefix){
+  const d = document.createElement('details'); d.open = open;
+  const sm = document.createElement('summary');
+  sm.innerHTML = (prefix ? prefix+' — ' : '') + cat + '<span class="n">'+names.length+'</span>';
+  d.appendChild(sm);
+  const wrap = document.createElement('div'); wrap.className='subs';
+  names.forEach(name => {
+    const s = SUBJECTS.find(x => x.name===name && x.cat===cat && x.realm===realm.id);
+    const b = document.createElement('button');
+    b.type='button'; b.className='sub'; b.textContent=name; b.dataset.id=s.id;
+    b.setAttribute('aria-pressed','false');
+    wrap.appendChild(b);
+  });
+  d.appendChild(wrap); groups.appendChild(d);
+}
+/* delegated — survives rebuilds, one binding, reliable on touch */
+groups.addEventListener('click', e => {
+  const b = e.target.closest('.sub'); if(!b) return;
+  const id = +b.dataset.id;
+  selectSubject(id===S.active ? null : id);
+});
+function buildGroups(){
+  groups.innerHTML='';
+  const realm = REALMS.find(r => r.id===S.realm);
+  realm.cats.forEach(([cat, names], ci) => addCat(realm, cat, names, ci===0));
+  $('#count').textContent = SUBJECTS.filter(s=>s.realm===S.realm).length;
+  $('#search').value='';
+  groups.classList.remove('swap'); void groups.offsetWidth; groups.classList.add('swap');
+}
+const REALM_GLYPH = {
+  faith:'<path d="M10 2.4v15.2M5.4 7.4h9.2"/><circle cx="10" cy="10" r="7.6" opacity=".4"/>',
+  history:'<path d="M3.4 17.4V8.6L10 3.2l6.6 5.4v8.8"/><path d="M2 17.4h16"/><path d="M10 6.6v3.4M8.4 8.3h3.2"/><path d="M8 17.4v-4.6a2 2 0 0 1 4 0v4.6"/>',
+  discipline:'<path d="M4.4 3.2h11.2a1 1 0 0 1 1 1v11.6a1 1 0 0 1-1 1H4.4z"/><path d="M4.4 3.2a1.4 1.4 0 0 0 0 2.8h1.8"/><path d="M8 8h5.4M8 11h5.4"/>',
+  worship:'<path d="M10 3.2c1.4 2 1.4 3.6 0 5.4-1.4-1.8-1.4-3.4 0-5.4z"/><path d="M10 8.6v8.8"/><path d="M5.2 11.4c1 1.4 1 2.6 0 4M14.8 11.4c-1 1.4-1 2.6 0 4"/><path d="M2.8 17.4h14.4"/>',
+  ministry:'<circle cx="6.6" cy="6.4" r="2.3"/><circle cx="13.4" cy="6.4" r="2.3"/><path d="M2.6 16.6c0-2.6 1.8-4.4 4-4.4s4 1.8 4 4.4"/><path d="M9.4 16.6c0-2.6 1.8-4.4 4-4.4s4 1.8 4 4.4"/>',
+  life:'<path d="M10 16.8S3.2 12.9 3.2 8.2a3.8 3.8 0 0 1 6.8-2.3 3.8 3.8 0 0 1 6.8 2.3c0 4.7-6.8 8.6-6.8 8.6z"/>',
+};
+const realmsNav = $('#realms');
+TABS.forEach(r => {
+  const b=document.createElement('button');
+  b.className='realm'; b.dataset.realm=r.id;
+  b.title=r.label; b.setAttribute('aria-label', r.label);
+  b.setAttribute('aria-pressed', r.id===S.realm);
+  b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" '+
+    'stroke-linejoin="round" aria-hidden="true">'+(REALM_GLYPH[r.id]||'')+'</svg><em>'+r.label+'</em>';
+  b.addEventListener('click', () => setRealm(r.id));
+  realmsNav.appendChild(b);
+});
+function setRealm(id){
+  if(S.realm===id) return;
+  S.activeByRealm[S.realm]=S.active;
+  S.realm=id;
+  $$('.realm').forEach(b=>{
+    const on=b.dataset.realm===id;
+    b.classList.toggle('active',on); b.setAttribute('aria-pressed',on);
+  });
+  buildGroups();
+  selectSubject(S.activeByRealm[id] ?? null, true);
+}
+buildGroups();
+$$('.realm')[0].classList.add('active');
+
+$('#search').addEventListener('input', function(){
+  const q=this.value.trim().toLowerCase();
+  $$('#groups details').forEach(d => {
+    const catHit = q && d.querySelector('summary').textContent.toLowerCase().includes(q);
+    let any=false;
+    d.querySelectorAll('.sub').forEach(b => {
+      const hit=!q || catHit || b.textContent.toLowerCase().includes(q);
+      b.style.display=hit?'':'none'; if(hit) any=true;
+    });
+    d.style.display=any?'':'none'; if(q) d.open=true;
+  });
+});
+addEventListener('keydown', e => {
+  if(e.key==='/' && !/input|textarea/i.test(e.target.tagName)){ e.preventDefault(); $('#search').focus(); }
+});
+
+function selectSubject(id, silent){
+  S.active = id;
+  $$('.sub').forEach(b => {
+    const on = id!==null && +b.dataset.id===id;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+    const hasDot = channels.has(+b.dataset.id) && chan(+b.dataset.id).history.length;
+    let dot=b.querySelector('.dot');
+    if(hasDot && !dot && !on){ dot=document.createElement('span'); dot.className='dot'; b.appendChild(dot); }
+    if(dot && (on || !hasDot)) dot.remove();
+  });
+  const s = id===null ? null : SUBJECTS[id];
+  const tab = TABS.find(r=>r.id===S.realm);
+  $('#subject-name').textContent = s ? s.name : 'The Guide';
+  $('#subject-cat').textContent = s ? tab.label+'  ›  '+s.cat : tab.label+'  ›  all subjects';
+  $('#prompt-in').placeholder = s ? 'Ask about '+s.name+'…' : 'Ask anything…';
+  render();
+  if(typeof PREF!=='undefined'){ PREF.d.subject = id; PREF.d.realm = S.realm; PREF.save(); }
+  if(!silent && innerWidth<900) closeSide();
+}
+
+/* ---------- 3. Chat rendering ---------- */
+const msgCol=$('#msg-col'), feed=$('#feed'), promptIn=$('#prompt-in');
+const key = () => S.active===null ? 'all-'+S.realm : S.active;
+const REALM_TOPIC = {
+  faith: 'AME faith and doctrine',
+  history: 'the history of the AME Church',
+  discipline: 'AME polity and the Book of Discipline',
+  worship: 'AME worship',
+  ministry: 'ministry in the AME Church',
+  life: 'the Christian life',
+};
+/* Depth buttons: first generate one real, specific question at the chosen
+   level, then send that exact question into the chat as the user message. */
+const LEVEL_QGEN = [
+  'a beginner question — concrete and curious, the kind a newcomer to the field actually asks',
+  'an intermediate question — one that assumes the fundamentals and probes structure, sources or mechanism',
+  'an advanced question that specialists actively debate — precise, scholarly, pointed',
+  'one of the hardest open questions in the field — precise, at the very edge of what is known or resolvable',
+];
+/* fallback if question generation itself fails */
+const LEVEL_PROMPTS = [
+  t => 'Pose one specific beginner question about '+t+' and answer it clearly, assuming no prior knowledge.',
+  t => 'Pose one specific intermediate question about '+t+' and answer it in depth.',
+  t => 'Pose one specific advanced question about '+t+' that specialists debate, and answer it from sources and scholarship.',
+  t => 'Pose one of the hardest open questions in '+t+' and take me through the strongest competing answers.',
+];
+let qgenBusy=false;
+$$('.lvl').forEach(b => b.addEventListener('click', async () => {
+  if(S.busy || qgenBusy) return;
+  const s = S.active===null ? null : SUBJECTS[S.active];
+  const topic = s ? s.name : REALM_TOPIC[S.realm];
+  const lvl = +b.dataset.lvl;
+  qgenBusy=true; b.classList.add('qbusy');
+  let q='';
+  try{
+    const sys='You write one single excellent question about '+topic+'. It must be '+LEVEL_QGEN[lvl]+
+      '. Output ONLY the question itself — ideally one sentence, no preamble, no quotation marks, no answer.';
+    const avoid = chan(key()).history.length
+      ? '\nDo not re-ask anything similar to this conversation so far:\n'+convoExcerpt().slice(-1500) : '';
+    q=(await streamOnce(sys, [{role:'user', content:'Write the question.'+avoid}],
+        new AbortController().signal, ()=>{})).trim().replace(/^["“]+|["”]+$/g,'');
+  }catch(err){ q=''; }
+  qgenBusy=false; b.classList.remove('qbusy');
+  send(q || LEVEL_PROMPTS[lvl](topic));
+}));
+function render(){
+  const h = chan(key()).history;
+  msgCol.innerHTML='';
+  if(!h.length && typeof homeHTML==='function'){ msgCol.innerHTML=homeHTML(); wireHome(); return; }
+  h.forEach(m => addMsg(m.role==='user'?'user':'ai', m.display||m.content, m.subject));
+  feed.scrollTop=feed.scrollHeight;
+}
+var addMsg = function(cls, text, subject){
+  const el=document.createElement('div'); el.className='msg '+cls;
+  if(cls==='ai'){
+    el.innerHTML=(subject?'<span class="subtag">'+subject+'</span>':'')+md(text);
+    if(text) addCopy(el, text);
+  } else el.textContent=text;
+  msgCol.appendChild(el); feed.scrollTop=feed.scrollHeight;
+  return el;
+};
+function addCopy(el, text){
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy';
+  b.setAttribute('aria-label','Copy response');
+  b.addEventListener('click', ()=>{
+    navigator.clipboard && navigator.clipboard.writeText(text).then(()=>{
+      b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1200);
+    });
+  });
+  el.appendChild(b);
+}
+
+/* ---------- 4. Streaming ---------- */
+/* Tuning: room for long answers, patience with a flaky network, and the
+   ability to carry on if the model hits its ceiling mid-thought. */
+const MAX_TOKENS = 8192;        /* was 2048 — the cause of truncated replies */
+const MAX_RETRIES = 4;
+const MAX_CONTINUATIONS = 2;
+const STALL_MS = 45000;         /* no bytes for this long → treat as dropped */
+const HISTORY_TURNS = 16;
+
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const RETRYABLE = m => /529|overload|rate.?limit|too many|429|quiet|network|failed to fetch|timeout|load failed|connection/i.test(m||'');
+
+function callAPI(system, messages, signal, maxTokens, search){
+  const chk=r=>{ if(!r.ok) throw new Error('API error '+r.status+(r.status===529?' — overloaded, retry':'')); return r; };
+  if(!S.proxy) return Promise.reject(new Error('Knowledge source offline — this site needs its backend deployed (see README).'));
+  return fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({messages, system, max_tokens: maxTokens || MAX_TOKENS,
+      search: search!==false}), signal}).then(chk);
+}
+
+/* Read one SSE stream. Resolves {text, truncated}. A watchdog aborts if the
+   connection goes silent, so a dead socket surfaces as a retryable error
+   instead of hanging forever. */
+async function streamOnce(system, messages, signal, onDelta, maxTokens, search){
+  const res=await callAPI(system, messages, signal, maxTokens, search);
+  const reader=res.body.getReader(), dec=new TextDecoder();
+  let buf='', acc='', stop=null, alive=Date.now(), watchdog; const cites=[];
+  const stall=new Promise((_,rej)=>{
+    watchdog=setInterval(()=>{
+      if(Date.now()-alive > STALL_MS){ clearInterval(watchdog);
+        try{ reader.cancel(); }catch(e){}
+        rej(new Error('The connection went quiet — retrying')); }
+    }, 4000);
+  });
+  const pump=(async()=>{
+    while(true){
+      const {done,value}=await reader.read(); if(done) break;
+      alive=Date.now();
+      buf+=dec.decode(value,{stream:true});
+      let nl;
+      while((nl=buf.indexOf('\n'))>=0){
+        const line=buf.slice(0,nl).trim(); buf=buf.slice(nl+1);
+        if(!line.startsWith('data:')) continue;
+        const data=line.slice(5).trim();
+        if(!data || data==='[DONE]') continue;
+        let j; try{ j=JSON.parse(data); }catch(e){ continue; }
+        if(j.type==='content_block_delta' && j.delta && j.delta.text){ acc+=j.delta.text; onDelta(acc); }
+        if(j.type==='content_block_delta' && j.delta && j.delta.citation){
+          const c=j.delta.citation;
+          if(c.url && !cites.some(x=>x.url===c.url)) cites.push({url:c.url, title:c.title||c.url});
+        }
+        if(j.type==='content_block_start' && j.content_block){
+          const b=j.content_block;
+          if(b.type==='server_tool_use' && b.name==='web_search') onDelta(acc, 'searching');
+          if(b.type==='web_search_tool_result'){
+            (b.content||[]).forEach(r=>{ if(r.url && !cites.some(x=>x.url===r.url))
+              cites.push({url:r.url, title:r.title||r.url}); });
+          }
+        }
+        if(j.type==='message_delta' && j.delta && j.delta.stop_reason) stop=j.delta.stop_reason;
+        if(j.type==='error') throw new Error((j.error&&j.error.message)||'stream error');
+      }
+    }
+    return { text:acc, truncated: stop==='max_tokens', cites };
+  })();
+  try{ return await Promise.race([pump, stall]); }
+  finally{ clearInterval(watchdog); }
+}
+
+/* Stream a complete answer: retries transient failures, and if the model runs
+   out of room it silently asks it to carry on so replies are never cut off. */
+async function streamComplete(system, messages, signal, onDelta, onWait){
+  let full=''; const allCites=[];
+  const convo = messages.slice();
+  for(let part=0; part<=MAX_CONTINUATIONS; part++){
+    const r = await streamWithRetry(system, convo, signal,
+      a=>onDelta(full + a), onWait);
+    full += r.text;
+    (r.cites||[]).forEach(c=>{ if(!allCites.some(x=>x.url===c.url)) allCites.push(c); });
+    if(!r.truncated) break;
+    if(part===MAX_CONTINUATIONS) break;
+    convo.push({role:'assistant', content:r.text});
+    convo.push({role:'user', content:'Continue exactly where you left off. Do not repeat anything, do not re-introduce, and do not summarise — simply carry on from the final word.'});
+  }
+  if(!full) throw new Error('Empty response');
+  streamComplete.lastCites = allCites;
+  return full;
+}
+
+async function streamWithRetry(system, messages, signal, onDelta, onWait){
+  for(let a=0;;a++){
+    try{ return await streamOnce(system, messages, signal, onDelta); }
+    catch(err){
+      if(err.name==='AbortError' || a>=MAX_RETRIES || !RETRYABLE(err.message)) throw err;
+      onWait && onWait(a+1);
+      await sleep(900*Math.pow(2,a) + Math.random()*500);
+      if(signal.aborted){ const e=new Error('aborted'); e.name='AbortError'; throw e; }
+    }
+  }
+}
+
+async function run(){
+  if(S.busy) return;
+  const k=key(), c=chan(k);
+  const s=S.active===null?null:SUBJECTS[S.active];
+  const ai=addMsg('ai',''); ai.innerHTML='<span class="skel"><i></i><i></i><i></i><i></i></span>';
+  /* pin the view to the TOP of the incoming response — no auto-scroll while
+     it streams, so it can be read from the beginning */
+  feed.scrollTop = Math.max(0, ai.offsetTop - 8);
+  S.busy=true; S.ctrl=new AbortController();
+  $('#stop-btn').hidden=false; $('#send-btn').disabled=true;
+  const tag = s?'<span class="subtag">'+s.name+'</span>':'';
+  let last='';
+  try{
+    const acc=await streamComplete(
+      subjectSys(s), trimHistory(c.history), S.ctrl.signal,
+      (a, ev)=>{ last=a;
+        const body = a ? (typeof linkCitations==='function'?linkCitations(md(a)):md(a)) : '';
+        const pill = ev==='searching' ? '<div class="searching"><i></i>Searching for current sources…</div>' : '';
+        ai.innerHTML = tag + pill + (body || (pill?'':'<span class="skel"><i></i><i></i><i></i><i></i></span>'));
+      },
+      n=>{ if(!last) ai.innerHTML=tag+'<p><em>Reconnecting… ('+n+' of '+MAX_RETRIES+')</em></p>'; }
+    );
+    c.history.push({role:'assistant', content:acc, subject:s?s.name:null});
+    ai.remove();
+    const el=addMsg('ai', acc, s?s.name:null);
+    const cs=streamComplete.lastCites||[];
+    if(cs.length && el){
+      const n=document.createElement('div'); n.className='srcnote';
+      n.innerHTML='Sources: '+cs.slice(0,6).map(c=>
+        '<a href="'+c.url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer">'+
+        esc((c.title||c.url).slice(0,60))+'</a>').join('');
+      el.appendChild(n);
+    }
+    streamComplete.lastCites=[];
+    if(el){
+      const words=acc.split(/\s+/).length;
+      const st=document.createElement('span'); st.className='stamp';
+      st.textContent=new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})+
+        ' · '+Math.max(1, Math.round(words/220))+' min read';
+      el.appendChild(st);
+    }
+    if(typeof persist==='function') persist();
+    if(typeof autoTitle==='function') autoTitle(k);
+    if(typeof suggestFollowups==='function') suggestFollowups(el, acc);
+  }catch(err){
+    ai.remove();
+    if(err.name==='AbortError'){
+      if(last){
+        c.history.push({role:'assistant',content:last,subject:s?s.name:null});
+        const el=addMsg('ai',last,s?s.name:null);
+        feed.scrollTop=Math.max(0, el.offsetTop-8);
+      }
+    }else{
+      const el=document.createElement('div'); el.className='msg err';
+      el.textContent=(RETRYABLE(err.message)?'Still overloaded after several tries — wait a minute, then retry. ':err.message+' ');
+      const b=document.createElement('button'); b.className='btn'; b.textContent='Retry';
+      b.addEventListener('click',()=>{ el.remove(); run(); });
+      el.appendChild(b); msgCol.appendChild(el); feed.scrollTop=feed.scrollHeight;
+    }
+  }finally{
+    S.busy=false; S.ctrl=null;
+    $('#stop-btn').hidden=true; $('#send-btn').disabled=false;
+  }
+}
+function send(text, disp){
+  if(S.busy) return;
+  text=(text||'').trim();
+  if(!text && !atts.length) return;
+  if(!text) text='Please examine the attached file'+(atts.length>1?'s':'')+'.';
+  const homeEl=document.getElementById('home'); if(homeEl) homeEl.remove();
+  let content=text, display=disp||text;
+  if(atts.length){
+    content=[];
+    atts.forEach(a=>{
+      if(a.kind==='image') content.push({type:'image', source:{type:'base64', media_type:a.type, data:a.data}});
+      else if(a.kind==='pdf') content.push({type:'document', source:{type:'base64', media_type:'application/pdf', data:a.data}});
+      else content.push({type:'text', text:'[Attached file: '+a.name+']\n\n'+a.data});
+    });
+    content.push({type:'text', text});
+    display=display+'\n📎 '+atts.map(a=>a.name).join(' · ');
+    clearAtts();
+  }
+  chan(key()).history.push({role:'user', content, display});
+  addMsg('user', display);
+  promptIn.value=''; promptIn.style.height='auto';
+  run();
+}
+
+/* ---------- attachments ---------- */
+let atts=[];
+const attsEl=$('#atts'), fileIn=$('#file-in');
+$('#att-btn').addEventListener('click', ()=>fileIn.click());
+fileIn.addEventListener('change', ()=>{ [...fileIn.files].forEach(addFile); fileIn.value=''; });
+function totalBytes(){ return atts.reduce((n,a)=>n+(a.bytes||0),0); }
+function addFile(f){
+  if(f.size > 4*1024*1024 || totalBytes()+f.size > 6*1024*1024){
+    alert(f.name+' is too large (4 MB per file, 6 MB total).'); return;
+  }
+  const isImg=/^image\/(png|jpeg|gif|webp)$/.test(f.type);
+  const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let a;
+    if(isImg) a={name:f.name, type:f.type, kind:'image', data:rd.result.split(',')[1], bytes:f.size};
+    else if(isPdf) a={name:f.name, type:f.type, kind:'pdf', data:rd.result.split(',')[1], bytes:f.size};
+    else a={name:f.name, type:f.type, kind:'text', data:rd.result, bytes:f.size};
+    atts.push(a); drawAtts();
+  };
+  if(isImg||isPdf) rd.readAsDataURL(f); else rd.readAsText(f);
+}
+function drawAtts(){
+  attsEl.hidden=!atts.length;
+  attsEl.innerHTML='';
+  atts.forEach((a,i)=>{
+    const c=document.createElement('span'); c.className='att';
+    c.innerHTML='📎 <b></b>';
+    c.querySelector('b').textContent=a.name;
+    const x=document.createElement('button'); x.className='x'; x.textContent='×';
+    x.setAttribute('aria-label','Remove '+a.name);
+    x.addEventListener('click', ()=>{ atts.splice(i,1); drawAtts(); });
+    c.appendChild(x); attsEl.appendChild(c);
+  });
+}
+function clearAtts(){ atts=[]; drawAtts(); }
+
+/* ---------- voice dictation ---------- */
+const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const micBtn = $('#mic-btn');
+if(!SRec) micBtn.hidden=true;
+let rec=null, recOn=false;
+micBtn.addEventListener('click', ()=>{
+  if(recOn){ rec.stop(); return; }
+  rec=new SRec();
+  rec.continuous=true; rec.interimResults=true; rec.lang=navigator.language||'en-US';
+  rec.onresult=e=>{
+    let fin='';
+    for(let i=e.resultIndex;i<e.results.length;i++)
+      if(e.results[i].isFinal) fin+=e.results[i][0].transcript;
+    if(fin){
+      promptIn.value=(promptIn.value?promptIn.value.replace(/\s*$/,' '):'')+fin.trim();
+      promptIn.dispatchEvent(new Event('input'));
+    }
+  };
+  rec.onend=()=>{ recOn=false; micBtn.classList.remove('rec'); micBtn.setAttribute('aria-pressed','false'); };
+  rec.onerror=()=>{ recOn=false; micBtn.classList.remove('rec'); micBtn.setAttribute('aria-pressed','false'); };
+  try{ rec.start(); recOn=true; micBtn.classList.add('rec'); micBtn.setAttribute('aria-pressed','true'); }
+  catch(e){}
+});
+$('#send-btn').addEventListener('click', ()=>send(promptIn.value));
+$('#stop-btn').addEventListener('click', ()=>S.ctrl&&S.ctrl.abort());
+promptIn.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(promptIn.value); }
+});
+promptIn.addEventListener('input', ()=>{ promptIn.style.height='auto'; promptIn.style.height=Math.min(promptIn.scrollHeight,152)+'px'; });
+/* Track the visual viewport so the on-screen keyboard resizes the app instead
+   of covering it, and so iOS URL-bar collapse never leaves a dead strip. */
+(function(){
+  const setVH = () => {
+    const vv = window.visualViewport;
+    const hgt = vv ? vv.height : window.innerHeight;
+    document.documentElement.style.setProperty('--vh', hgt + 'px');
+    sizeFx();
+  };
+  setVH();
+  if(window.visualViewport){
+    visualViewport.addEventListener('resize', setVH);
+    visualViewport.addEventListener('scroll', setVH);
+  }
+  addEventListener('resize', setVH);
+  addEventListener('orientationchange', ()=>setTimeout(setVH, 150));
+  /* keep the caret visible when the keyboard opens */
+  promptIn.addEventListener('focus', ()=>setTimeout(()=>{
+    feed.scrollTop = feed.scrollHeight; setVH();
+  }, 260));
+})();
+
+/* Keep the last ~16 turns so very long threads stay fast and never overflow. */
+function trimHistory(hist){
+  const msgs = hist.map(m=>({role:m.role, content:m.content}));
+  return msgs.length>HISTORY_TURNS ? msgs.slice(-HISTORY_TURNS) : msgs;
+}
+
+/* ---------- 5. Markdown (minimal, safe) ---------- */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function inline(s){
+  return s
+    .replace(/`([^`]+)`/g,(_,c)=>'<code>'+c+'</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+function md(src){
+  const lines=esc(src).split('\n'); let out='', inCode=false, inUl=false, inOl=false, para=[];
+  const flushP=()=>{ if(para.length){ out+='<p>'+inline(para.join(' '))+'</p>'; para=[]; } };
+  const flushL=()=>{ if(inUl){out+='</ul>';inUl=false;} if(inOl){out+='</ol>';inOl=false;} };
+  for(const raw of lines){
+    if(raw.trim().startsWith('```')){ flushP(); flushL();
+      out+= inCode ? '</code></pre>' : '<pre><code>'; inCode=!inCode; continue; }
+    if(inCode){ out+=raw+'\n'; continue; }
+    const l=raw.trim(); let m;
+    if(!l){ flushP(); flushL(); continue; }
+    if(m=l.match(/^(#{1,3})\s+(.*)/)){ flushP(); flushL(); const n=m[1].length; out+='<h'+n+'>'+inline(m[2])+'</h'+n+'>'; continue; }
+    if(m=l.match(/^[-*•]\s+(.*)/)){ flushP(); if(inOl){out+='</ol>';inOl=false;} if(!inUl){out+='<ul>';inUl=true;} out+='<li>'+inline(m[1])+'</li>'; continue; }
+    if(m=l.match(/^\d+[.)]\s+(.*)/)){ flushP(); if(inUl){out+='</ul>';inUl=false;} if(!inOl){out+='<ol>';inOl=true;} out+='<li>'+inline(m[1])+'</li>'; continue; }
+    if(m=l.match(/^&gt;\s?(.*)/)){ flushP(); flushL(); out+='<blockquote>'+inline(m[1])+'</blockquote>'; continue; }
+    if(l==='---'||l==='***'){ flushP(); flushL(); out+='<hr>'; continue; }
+    para.push(l);
+  }
+  flushP(); flushL(); if(inCode) out+='</code></pre>';
+  return out;
+}
+
+/* ---------- 6. Backend probe ---------- */
+(async function probe(){
+  if(location.protocol==='file:') return;
+  try{ const r=await fetch('/api/chat',{method:'GET'}); S.proxy=(r.status===405); }
+  catch(e){ S.proxy=false; }
+})();
+
+/* ---------- 7. Background — hex lattice + drifting glow ---------- */
+const bg=$('#bg'), bctx=bg.getContext('2d');
+const bgStatic = RM || matchMedia('(pointer: coarse)').matches || innerWidth<600;
+function sizeBg(){
+  const d=Math.min(devicePixelRatio||1,2);
+  bg.width=innerWidth*d; bg.height=innerHeight*d;
+  bctx.setTransform(d,0,0,d,0,0);
+}
+let hexLayer=null;
+/* Arcane ground: a faint hex weave, a great circle system with 12 spokes,
+   and an inscribed cross — the page as the floor plan of a sanctuary. */
+function buildHexLayer(){
+  const d=Math.min(devicePixelRatio||1,2), w=innerWidth, h=innerHeight, r=38;
+  hexLayer=document.createElement('canvas');
+  hexLayer.width=w*d; hexLayer.height=h*d;
+  const c=hexLayer.getContext('2d'); c.setTransform(d,0,0,d,0,0);
+
+  /* 1 — hex weave */
+  c.strokeStyle='rgba(109,40,217,.045)'; c.lineWidth=1;
+  const dx=r*1.5, dy=r*Math.sqrt(3)/2;
+  for(let row=-1; row*dy*2<h+r*2; row++){
+    for(let col=-1; col*dx<w+r; col++){
+      const cx=col*dx, cy=row*dy*2 + (col%2? dy:0);
+      c.beginPath();
+      for(let k=0;k<6;k++){
+        const a=Math.PI/180*(60*k);
+        const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+        k?c.lineTo(x,y):c.moveTo(x,y);
+      }
+      c.closePath(); c.stroke();
+    }
+  }
+
+  /* 2 — the great circle, off to the right of the sidebar */
+  const gx=w*0.62, gy=h*0.46, R=Math.min(w,h)*0.46;
+  c.save(); c.translate(gx,gy);
+  c.strokeStyle='rgba(109,40,217,.055)'; c.lineWidth=1.2;
+  [R, R*0.86, R*0.58, R*0.34].forEach(rad=>{ c.beginPath(); c.arc(0,0,rad,0,Math.PI*2); c.stroke(); });
+  c.strokeStyle='rgba(201,154,46,.06)'; c.lineWidth=1;
+  c.setLineDash([2,9]);
+  c.beginPath(); c.arc(0,0,R*0.72,0,Math.PI*2); c.stroke();
+  c.setLineDash([]);
+  /* 12 spokes */
+  c.strokeStyle='rgba(109,40,217,.04)';
+  for(let k=0;k<12;k++){
+    const a=k*Math.PI/6;
+    c.beginPath();
+    c.moveTo(Math.cos(a)*R*0.34, Math.sin(a)*R*0.34);
+    c.lineTo(Math.cos(a)*R, Math.sin(a)*R);
+    c.stroke();
+  }
+  /* inscribed cross */
+  c.strokeStyle='rgba(47,95,208,.055)'; c.lineWidth=1.6;
+  c.beginPath();
+  c.moveTo(0,-R*0.62); c.lineTo(0,R*0.62);
+  c.moveTo(-R*0.42,-R*0.22); c.lineTo(R*0.42,-R*0.22);
+  c.stroke();
+  /* node marks where the spokes meet the rim */
+  c.fillStyle='rgba(201,154,46,.09)';
+  for(let k=0;k<12;k++){
+    const a=k*Math.PI/6;
+    c.beginPath(); c.arc(Math.cos(a)*R, Math.sin(a)*R, 2.2, 0, Math.PI*2); c.fill();
+  }
+  c.restore();
+}
+const blobs=[...Array(4)].map((_,i)=>({ p:i/4, sp:.00003+.00001*i, r:260+90*i, hue:i%2 }));
+function drawBg(t){
+  const w=innerWidth,h=innerHeight;
+  bctx.clearRect(0,0,w,h);
+  blobs.forEach(b=>{
+    const a=(b.p + t*b.sp)%1 * Math.PI*2;
+    const x=w/2 + Math.cos(a)*w*.36, y=h/2 + Math.sin(a*1.3)*h*.32;
+    const g=bctx.createRadialGradient(x,y,0,x,y,b.r);
+    g.addColorStop(0, b.hue?'rgba(201,154,46,.09)':'rgba(139,92,246,.10)');
+    g.addColorStop(1,'rgba(255,255,255,0)');
+    bctx.fillStyle=g; bctx.beginPath(); bctx.arc(x,y,b.r,0,Math.PI*2); bctx.fill();
+  });
+  if(hexLayer) bctx.drawImage(hexLayer, 0, 0, w, h);
+}
+let lastDraw=0, longFrames=0, lastFrame=0, bgOn=!bgStatic;
+function loop(now){
+  if(!bgOn) return;
+  requestAnimationFrame(loop);
+  if(document.hidden) return;
+  if(now-lastDraw<33) return;
+  if(lastFrame && now-lastFrame>60){ if(++longFrames>=3){ bgOn=false; drawBg(0); return; } }
+  else longFrames=0;
+  lastFrame=now; lastDraw=now;
+  drawBg(now);
+}
+sizeBg(); buildHexLayer(); drawBg(0);
+if(!bgStatic) requestAnimationFrame(loop);
+addEventListener('resize', ()=>{ sizeBg(); buildHexLayer(); drawBg(0); });
+addEventListener('orientationchange', ()=>setTimeout(()=>{ sizeBg(); buildHexLayer(); drawBg(0); },120));
+
+/* keep feed fx sized to the chat pane */
+function sizeFx(){ /* #feedfx is absolutely positioned inside #chat now — nothing to measure */ }
+sizeFx(); addEventListener('resize', sizeFx);
+addEventListener('orientationchange', ()=>setTimeout(sizeFx,120));
+
+/* cursor lantern over the chat pane (pointer-fine only) */
+if(matchMedia('(hover: hover) and (pointer: fine)').matches && !RM){
+  const chatEl=$('#chat');
+  let lx=0, ly=0, tx=0, ty=0, raf=0;
+  chatEl.addEventListener('pointermove', e=>{
+    const r=chatEl.getBoundingClientRect();
+    tx=e.clientX-r.left; ty=e.clientY-r.top;
+    if(!raf) raf=requestAnimationFrame(function glide(){
+      lx+=(tx-lx)*0.12; ly+=(ty-ly)*0.12;
+      chatEl.style.setProperty('--mx', lx.toFixed(1)+'px');
+      chatEl.style.setProperty('--my', ly.toFixed(1)+'px');
+      raf=(Math.abs(tx-lx)>0.5||Math.abs(ty-ly)>0.5) ? requestAnimationFrame(glide) : 0;
+    });
+  });
+}
+
+/* twinkling stars — deterministic golden-angle scatter */
+(function(){
+  const stars=$('#stars');
+  for(let i=0;i<34;i++){
+    const s=document.createElement('span');
+    s.style.left=((i*61+13)%100)+'%';
+    s.style.top=((i*37+7)%100)+'%';
+    const sz=2+(i%3); s.style.width=sz+'px'; s.style.height=sz+'px';
+    s.style.setProperty('--tw',(7+(i%6)*1.8)+'s');
+    s.style.setProperty('--twd',(-(i*1.3))+'s');
+    if(i%3===1) s.className='b';
+    stars.appendChild(s);
+  }
+})();
+
+/* ---------- 7b. Rites — Pray / Meditate fullscreen guides ---------- */
+const rite=$('#rite'), riteCol=$('#rite-col');
+const R={ kind:null, busy:false, ctrl:null, cache:new Map() };
+const RITE_SYS={
+  pray: BASE_SYS+' You are the prayer guide. Compose a short guided prayer time on the given subject, shaped by the themes of the conversation excerpt: a call to stillness; a passage of Scripture to sit with, quoted with its reference; then prayer in four movements — adoration, confession, thanksgiving, supplication — each with a sentence of guidance and a written prayer the reader may pray in their own voice, set in a blockquote; then a closing benediction or verse to carry through the day. Where a hymn from the AME Hymnal fits, name it. About ten minutes, warm and unhurried, free of pressure.',
+  devotional: BASE_SYS+' You are the devotional guide. Write one devotional reading on the given subject, informed by the conversation excerpt, in this shape: a Scripture passage quoted in full with its reference; a short observation of what the text says in its context; a reflection connecting it honestly to ordinary life; two or three questions to sit with; one concrete practice for today; and a closing prayer in a blockquote. Roughly a ten-minute read. Substantive rather than sentimental, and kind throughout.',
+};
+function riteTopic(){ return S.active!==null ? SUBJECTS[S.active].name : TABS.find(r=>r.id===S.realm).label+' as a whole'; }
+function convoExcerpt(){
+  const h=chan(key()).history;
+  if(!h.length) return 'No conversation yet — base it on the subject alone.';
+  return h.map(m=>(m.role==='user'?'User: ':'Guide: ')+
+    (typeof m.content==='string'?m.content:(m.display||'[attachment]'))).join('\n').slice(-3000);
+}
+function openRite(kind){
+  R.kind=kind;
+  $('#rite-title').textContent=(kind==='pray'?'Pray':'Devotional')+' — '+riteTopic();
+  rite.hidden=false;
+  const k=kind+'|'+key();
+  if(R.cache.has(k)) riteCol.innerHTML=R.cache.get(k);
+  else runRite();
+}
+function closeRite(){ if(R.ctrl)R.ctrl.abort(); rite.hidden=true; }
+async function runRite(){
+  if(R.ctrl) R.ctrl.abort();
+  const kind=R.kind, k=kind+'|'+key();
+  riteCol.innerHTML='<p style="text-align:center"><span class="typing"><i></i><i></i><i></i></span></p>';
+  R.busy=true; R.ctrl=new AbortController();
+  const prompt=(kind==='pray'?'Compose a guided prayer time':'Write a devotional reading')+
+    ' for the subject: '+riteTopic()+'.\n\nConversation so far:\n'+convoExcerpt();
+  try{
+    const acc=await streamComplete(
+      RITE_SYS[kind], [{role:'user',content:prompt}], R.ctrl.signal,
+      a=>{ riteCol.innerHTML=md(a); },
+      n=>{ riteCol.innerHTML='<p style="text-align:center"><em>Reconnecting… ('+n+' of '+MAX_RETRIES+')</em></p>'; }
+    );
+    R.cache.set(k, md(acc));
+  }catch(err){
+    if(err.name!=='AbortError')
+      riteCol.innerHTML='<div class="err">'+esc(RETRYABLE(err.message)?'Still overloaded after several tries — wait a minute, then hit Refresh.':err.message)+'</div>';
+  }finally{ R.busy=false; R.ctrl=null; }
+}
+$('#sigil').addEventListener('click', ()=>{ if(!rite.hidden) closeRite(); selectSubject(null); });
+$('#pray-btn').addEventListener('click', ()=>openRite('pray'));
+$('#devo-btn').addEventListener('click', ()=>openRite('devotional'));
+$('#rite-new').addEventListener('click', ()=>{ R.cache.delete(R.kind+'|'+key()); runRite(); });
+$('#rite-close').addEventListener('click', closeRite);
+
+/* ---------- 8. UI chrome ---------- */
+(function(){
+  const f=$('footer.bot');
+  f.innerHTML='<span>AME Church</span><span class="z2"></span><span>'+REALMS.length+' realms · '+SUBJECTS.length+' subjects</span>';
+})();
+
+const side=$('#side'), scrim=$('#scrim');
+function openSide(){ side.classList.add('open'); document.body.classList.add('sideopen'); scrim.style.display='block'; $('#menu-btn').setAttribute('aria-expanded','true'); }
+function closeSide(){ side.classList.remove('open'); document.body.classList.remove('sideopen'); scrim.style.display='none'; $('#menu-btn').setAttribute('aria-expanded','false'); }
+$('#menu-btn').addEventListener('click', ()=> side.classList.contains('open') ? closeSide() : openSide());
+scrim.addEventListener('click', closeSide);
+
+addEventListener('keydown', e=>{
+  if(e.key==='Escape'){
+    if(!rite.hidden) closeRite();
+    else if(recOn && rec) rec.stop();
+    else if(side.classList.contains('open')) closeSide();
+    else if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+});
+
+/* boot moved to the end of the script — see BOOT below */
+
+/* ============================================================
+   v2 — Beit Midrash engine
+   A Scripture client · live citation linking · a persistent library ·
+   the church year · a command palette · read-aloud · export
+   ============================================================ */
+
+/* ---------- A. Scripture: the passages themselves ---------- */
+const SEF = {
+  api:'https://bible-api.com/',
+  version:'web',                       /* World English Bible — public domain */
+  cache:new Map(),
+  async text(ref){
+    const key='t:'+this.version+':'+ref;
+    if(this.cache.has(key)) return this.cache.get(key);
+    const r=await fetch(this.api+encodeURIComponent(ref)+'?translation='+this.version);
+    if(!r.ok) throw new Error('Could not find “'+ref+'”');
+    const j=await r.json();
+    if(j.error) throw new Error(j.error);
+    const verses=(j.verses||[]).map(v=>({ n:v.verse, t:(v.text||'').trim() }));
+    const out={ ref:j.reference||ref, title:(j.verses&&j.verses[0]&&j.verses[0].book_name)||'',
+      verses, en:(j.text||'').trim(), enVer:j.translation_name||'',
+      book:(j.verses&&j.verses[0]&&j.verses[0].book_name)||'',
+      chapter:(j.verses&&j.verses[0]&&j.verses[0].chapter)||null,
+      first:(j.verses&&j.verses[0]&&j.verses[0].verse)||null,
+      last:(j.verses&&j.verses[j.verses.length-1]&&j.verses[j.verses.length-1].verse)||null };
+    out.next = out.book && out.chapter ? out.book+' '+(out.chapter+1) : null;
+    out.prev = out.book && out.chapter>1 ? out.book+' '+(out.chapter-1) : null;
+    this.cache.set(key,out); return out;
+  },
+  async links(ref){ return []; },      /* cross-references are not offered by this source */
+  url:ref => 'https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref)+'&version=NIV'
+};
+const BIBLE_VERSIONS=[['web','World English Bible'],['kjv','King James Version'],['asv','American Standard'],['bbe','Bible in Basic English']];
+
+/* ---------- B. Citation detection ---------- */
+const BIBLE_BOOKS = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth',
+ '1 Samuel','2 Samuel','I Samuel','II Samuel','1 Kings','2 Kings','I Kings','II Kings',
+ '1 Chronicles','2 Chronicles','I Chronicles','II Chronicles','Ezra','Nehemiah','Esther','Job','Psalm','Psalms',
+ 'Proverbs','Ecclesiastes','Song of Solomon','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel',
+ 'Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi',
+ 'Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','I Corinthians','II Corinthians',
+ 'Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','I Thessalonians','II Thessalonians',
+ '1 Timothy','2 Timothy','I Timothy','II Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter',
+ 'I Peter','II Peter','1 John','2 John','3 John','I John','II John','III John','Jude','Revelation'];
+const esc4re = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* Matches “John 3:16”, “Romans 8:28-30”, “1 Corinthians 13:4–7”, “Psalm 23”. */
+const CITE_RE = new RegExp(
+  '\\b((?:' + BIBLE_BOOKS.map(esc4re).join('|') + ')' +
+  '\\s+\\d{1,3}(?::\\d{1,3}(?:[-–]\\d{1,3})?)?)(?![:\\d])', 'g');
+/* Wrap detected references in clickable buttons, but never inside a tag or an existing link. */
+function linkCitations(html){
+  const parts = html.split(/(<[^>]+>)/g);
+  let inLink = 0;
+  return parts.map(seg=>{
+    if(seg.startsWith('<')){
+      if(/^<a\b/i.test(seg)) inLink++;
+      if(/^<\/a>/i.test(seg)) inLink=Math.max(0,inLink-1);
+      return seg;
+    }
+    if(inLink) return seg;
+    return seg.replace(CITE_RE, m =>
+      '<button type="button" class="cite" data-ref="'+m.replace(/"/g,'&quot;')+'">'+m+'</button>');
+  }).join('');
+}
+
+/* ---------- C. Source pane ---------- */
+const srcBody=$('#src-body'), srcIn=$('#src-in');
+let curRef=null;
+function openSource(){ $('#app').classList.add('src-open'); $('#src-toggle').classList.add('on'); sizeFx(); }
+function closeSource(){ $('#app').classList.remove('src-open'); $('#src-toggle').classList.remove('on'); sizeFx(); }
+function toggleSource(){ $('#app').classList.contains('src-open') ? closeSource() : openSource(); }
+
+async function showSource(ref){
+  openSource();
+  curRef=ref;
+  $('#src-head-label').textContent=ref;
+  srcBody.innerHTML='<p style="text-align:center;padding:24px"><span class="typing"><i></i><i></i><i></i></span></p>';
+  try{
+    const t=await SEF.text(ref);
+    curRef=t.ref;
+    $('#src-head-label').textContent=t.ref;
+    let html='<div data-sec="text">'+
+      '<div class="src-ref">Scripture</div>'+
+      '<div class="src-title">'+esc(t.ref)+'</div>';
+    if(t.verses && t.verses.length){
+      html+='<div class="src-en">'+t.verses.map(v=>
+        '<p style="margin:0 0 10px"><sup style="color:var(--accent-ink);font-family:var(--f-mono);'+
+        'font-size:9px;margin-right:5px">'+v.n+'</sup>'+esc(v.t)+'</p>').join('')+'</div>';
+    } else if(t.en){ html+='<div class="src-en">'+esc(t.en)+'</div>'; }
+    else { html+='<div class="src-err">No text available for this reference.</div>'; }
+    html+=(t.enVer?'<div class="src-ver">'+esc(t.enVer)+'</div>':'');
+    html+='<div class="src-nav">'+
+      (t.prev?'<button data-go="'+esc(t.prev)+'">← '+esc(t.prev)+'</button>':'')+
+      (t.next?'<button data-go="'+esc(t.next)+'">'+esc(t.next)+' →</button>':'')+'</div></div>';
+    html+='<div data-sec="links" hidden id="src-links">'+
+      '<h4>Translation</h4>'+BIBLE_VERSIONS.map(([id,name])=>
+        '<button class="src-link" data-ver="'+id+'"'+(SEF.version===id?' style="color:var(--accent);font-weight:600"':'')+
+        '>'+esc(name)+'</button>').join('')+'</div>';
+    html+='<div data-sec="about" hidden>'+
+      '<h4 style="font-family:var(--f-mono);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px">About this passage</h4>'+
+      '<div class="cal-row"><span>Reference</span><span>'+esc(t.ref)+'</span></div>'+
+      (t.book?'<div class="cal-row"><span>Book</span><span>'+esc(t.book)+'</span></div>':'')+
+      (t.enVer?'<div class="cal-row"><span>Translation</span><span>'+esc(t.enVer)+'</span></div>':'')+
+      '<a class="src-out" href="'+SEF.url(t.ref)+'" target="_blank" rel="noopener">Open on Bible Gateway ↗</a>'+
+      '<p style="margin-top:16px;font-size:11.5px;color:var(--faint);line-height:1.7">Passages are served by bible-api.com from public-domain translations. Switch translation under Translation.</p></div>';
+    srcBody.innerHTML=html;
+    srcBody.scrollTop=0;
+    srcBody.querySelectorAll('[data-sec]').forEach(sec=>{ sec.hidden = sec.dataset.sec!==srcTab; });
+
+  }catch(err){
+    srcBody.innerHTML='<div class="src-err">'+esc(err.message)+'<br><br>Try a reference like <b>Genesis 1:1</b>, <b>Berakhot 5a</b> or <b>Pirkei Avot 1:1</b>.</div>';
+  }
+}
+srcBody.addEventListener('click', e=>{
+  const v=e.target.closest('[data-ver]');
+  if(v){ SEF.version=v.dataset.ver; if(curRef) showSource(curRef); return; }
+  const b=e.target.closest('[data-go]'); if(b) showSource(b.dataset.go);
+});
+$('#src-form').addEventListener('submit', e=>{ e.preventDefault();
+  const v=srcIn.value.trim(); if(v){ showSource(v); srcIn.blur(); } });
+$('#src-close').addEventListener('click', closeSource);
+$('#src-toggle').addEventListener('click', toggleSource);
+$('#src-save').addEventListener('click', ()=>{ if(curRef){ LIB.addSource(curRef); toast('Saved to library'); } });
+/* clicking any citation anywhere in the chat opens it */
+document.addEventListener('click', e=>{
+  const c=e.target.closest('.cite');
+  if(c){ e.preventDefault(); showSource(c.dataset.ref); }
+});
+let srcTab='text';
+$('#src-tabs').addEventListener('click', e=>{
+  const b=e.target.closest('[data-stab]'); if(!b) return;
+  srcTab=b.dataset.stab;
+  $$('#src-tabs button').forEach(x=>x.classList.toggle('on', x.dataset.stab===srcTab));
+  srcBody.querySelectorAll('[data-sec]').forEach(sec=>{
+    sec.hidden = !(srcTab==='text' ? sec.dataset.sec==='text'
+                 : srcTab==='links' ? sec.dataset.sec==='links'
+                 : sec.dataset.sec==='about');
+  });
+});
+srcBody.innerHTML='<div class="src-empty"><b>The passage pane</b>Click any Scripture reference in an answer to read the passage here. Or look one up above.</div>';
+
+/* ---------- D. Library (persists in this browser) ---------- */
+const LIB = {
+  key:'ame.church.v2',
+  data:{ threads:[], sources:[], notes:{}, plans:[] },
+  load(){ try{ const r=localStorage.getItem(this.key); if(r) this.data=Object.assign(this.data, JSON.parse(r)); }catch(e){} },
+  save(){ try{ localStorage.setItem(this.key, JSON.stringify(this.data)); }catch(e){} },
+  saveThread(key, title, history){
+    if(!history.length) return;
+    const txt = history.map(m=>(typeof m.content==='string'?m.content:(m.display||''))).join('\n').slice(0,240);
+    const i=this.data.threads.findIndex(t=>t.key===key);
+    const rec={ key, title, preview:txt, n:history.length, at:Date.now(),
+      history:history.map(m=>({role:m.role, content:m.content, display:m.display, subject:m.subject})) };
+    if(i>=0) this.data.threads[i]=rec; else this.data.threads.unshift(rec);
+    this.data.threads=this.data.threads.slice(0,60);
+    this.save();
+  },
+  addSource(ref){
+    if(this.data.sources.some(s=>s.ref===ref)) return;
+    this.data.sources.unshift({ ref, at:Date.now() });
+    this.data.sources=this.data.sources.slice(0,200); this.save(); renderLib();
+  },
+  note(k,v){ if(v && v.trim()) this.data.notes[k]={ text:v, at:Date.now() }; else delete this.data.notes[k]; this.save(); },
+  addPlan(p){ this.data.plans.unshift(p); this.data.plans=this.data.plans.slice(0,20); this.save(); renderLib(); },
+  remove(kind, idx){ this.data[kind].splice(idx,1); this.save(); renderLib(); }
+};
+LIB.load();
+
+let libTab='threads';
+const libBody=$('#lib-body');
+function openLib(tab){ if(tab) libTab=tab; $('#library').classList.add('open');
+  $$('#lib-tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===libTab)); renderLib(); }
+function closeLib(){ $('#library').classList.remove('open'); }
+$('#lib-btn').addEventListener('click', ()=>openLib());
+$('#lib-close').addEventListener('click', closeLib);
+$$('#lib-tabs button').forEach(b=>b.addEventListener('click', ()=>{ libTab=b.dataset.tab; openLib(); }));
+
+function fmtAgo(ts){
+  const d=(Date.now()-ts)/1000;
+  if(d<60) return 'just now';
+  if(d<3600) return Math.floor(d/60)+'m ago';
+  if(d<86400) return Math.floor(d/3600)+'h ago';
+  return Math.floor(d/86400)+'d ago';
+}
+function renderLib(){
+  if(!$('#library').classList.contains('open')) return;
+  const d=LIB.data;
+  if(libTab==='threads'){
+    libBody.innerHTML = d.threads.length ? d.threads.map((t,i)=>
+      '<div class="lib-item clickable" data-open="'+i+'"><button class="x" data-del="threads:'+i+'" aria-label="Delete">×</button>'+
+      '<h5>'+esc(t.title)+'</h5><p>'+esc(t.preview)+'</p>'+
+      '<div class="meta">'+t.n+' messages · '+fmtAgo(t.at)+'</div></div>').join('')
+      : '<div class="lib-empty">Conversations you have are saved here automatically.<br>They stay in this browser only.</div>';
+  } else if(libTab==='sources'){
+    libBody.innerHTML = d.sources.length ? d.sources.map((s,i)=>
+      '<div class="lib-item clickable" data-src="'+esc(s.ref)+'"><button class="x" data-del="sources:'+i+'" aria-label="Delete">×</button>'+
+      '<h5>'+esc(s.ref)+'</h5><div class="meta">saved '+fmtAgo(s.at)+'</div></div>').join('')
+      : '<div class="lib-empty">Open a text in the source pane and press ★ to keep it here.</div>';
+  } else if(libTab==='notes'){
+    const k = S.active===null ? ('realm:'+S.realm) : String(S.active);
+    const label = S.active===null ? TABS.find(r=>r.id===S.realm).label : SUBJECTS[S.active].name;
+    const cur = (d.notes[k]||{}).text || '';
+    libBody.innerHTML='<div class="meta" style="font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;'+
+      'text-transform:uppercase;color:var(--faint);margin-bottom:8px">Notes on '+esc(label)+'</div>'+
+      '<textarea id="lib-note" placeholder="Chiddushim, questions, things to look up…">'+esc(cur)+'</textarea>'+
+      '<div class="lib-actions"><button class="btn primary" id="note-save">Save note</button></div>'+
+      Object.keys(d.notes).filter(x=>x!==k).map(x=>{
+        const nm = x.startsWith('realm:') ? (TABS.find(r=>r.id===x.slice(6))||{label:x}).label
+                 : (SUBJECTS[+x]||{name:'—'}).name;
+        return '<div class="lib-item"><h5>'+esc(nm)+'</h5><p>'+esc(d.notes[x].text)+'</p>'+
+               '<div class="meta">'+fmtAgo(d.notes[x].at)+'</div></div>';
+      }).join('');
+    $('#note-save').addEventListener('click', ()=>{ LIB.note(k, $('#lib-note').value); toast('Note saved'); });
+  } else {
+    libBody.innerHTML =
+      '<div class="lib-actions"><button class="btn primary" id="plan-new">Build a study plan</button></div>' +
+      (d.plans.length ? d.plans.map((p,i)=>
+        '<div class="lib-item"><button class="x" data-del="plans:'+i+'" aria-label="Delete">×</button>'+
+        '<h5>'+esc(p.title)+'</h5>'+
+        p.steps.map((s,si)=>'<label class="plan-step'+(s.done?' done':'')+'">'+
+          '<input type="checkbox" data-plan="'+i+':'+si+'"'+(s.done?' checked':'')+'>'+
+          '<span>'+esc(s.text)+'</span></label>').join('')+
+        '<div class="meta">'+p.steps.filter(s=>s.done).length+' of '+p.steps.length+' done · '+fmtAgo(p.at)+'</div></div>').join('')
+        : '<div class="lib-empty">Build a multi-day plan for whatever you are learning.<br>Progress is kept here.</div>');
+    const nb=$('#plan-new'); nb && nb.addEventListener('click', buildPlan);
+  }
+}
+libBody.addEventListener('click', async e=>{
+  const del=e.target.closest('[data-del]');
+  if(del){ const [k,i]=del.dataset.del.split(':'); LIB.remove(k, +i); return; }
+  const src=e.target.closest('[data-src]');
+  if(src){ showSource(src.dataset.src); closeLib(); return; }
+  const op=e.target.closest('[data-open]');
+  if(op){
+    const t=LIB.data.threads[+op.dataset.open];
+    chan(t.key).history = t.history.slice();
+    render(); closeLib(); toast('Thread restored'); return;
+  }
+});
+libBody.addEventListener('change', e=>{
+  const c=e.target.closest('[data-plan]');
+  if(c){ const [pi,si]=c.dataset.plan.split(':').map(Number);
+    LIB.data.plans[pi].steps[si].done=c.checked; LIB.save(); renderLib(); }
+});
+async function buildPlan(){
+  const s=S.active===null?null:SUBJECTS[S.active];
+  const topic=s?s.name:REALM_TOPIC[S.realm];
+  const btn=$('#plan-new'); if(btn){ btn.textContent='Building…'; btn.disabled=true; }
+  try{
+    const sys='You design study plans for members of the African Methodist Episcopal Church. Output ONLY a numbered list of 7 lines, one per day. '+
+      'Each line: a concrete task of 15–25 minutes — a Scripture passage to read, a portion of the Book of Discipline or the Articles of Religion to study, a hymn to sit with, or a practice to try — naming the exact source where relevant. '+
+      'No preamble, no headings, no commentary.';
+    const r=await streamOnce(sys,[{role:'user',content:'A seven-day plan for learning: '+topic}],
+      new AbortController().signal, ()=>{}, 900, false);
+    const steps=r.text.split('\n').map(l=>l.replace(/^\s*\d+[.)]\s*/,'').trim())
+      .filter(l=>l.length>3).slice(0,7).map(t=>({text:t, done:false}));
+    if(steps.length) LIB.addPlan({ title:topic, steps, at:Date.now() });
+    else toast('Could not build a plan — try again');
+  }catch(err){ toast('Could not build a plan'); }
+  renderLib();
+}
+
+/* auto-save every thread as it grows */
+const _origRun = run;
+function persist(){
+  const k=key();
+  const s=S.active===null?null:SUBJECTS[S.active];
+  const title=s?s.name:(TABS.find(r=>r.id===S.realm)||{label:'AME Church'}).label;
+  LIB.saveThread(k, title, chan(k).history);
+}
+
+/* ---------- E. Toast ---------- */
+let toastEl=null;
+function toast(msg){
+  if(!toastEl){
+    toastEl=document.createElement('div'); toastEl.id='toast';
+    toastEl.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;'+
+      'background:#232b40;color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;'+
+      'box-shadow:0 8px 30px rgba(35,43,64,.28);opacity:0;transition:opacity .2s,transform .3s;pointer-events:none';
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent=msg;
+  toastEl.style.opacity='1'; toastEl.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(toastEl._t);
+  toastEl._t=setTimeout(()=>{ toastEl.style.opacity='0'; toastEl.style.transform='translateX(-50%) translateY(8px)'; },1900);
+}
+
+/* ---------- F. The church year (computed locally — no network) ---------- */
+const CAL={ data:null };
+function easterFor(y){                    /* Meeus/Jones/Butcher */
+  const a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4,
+        f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3), hh=(19*a+b-d-g+15)%30,
+        i2=Math.floor(c/4), k=c%4, l=(32+2*e+2*i2-hh-k)%7,
+        m=Math.floor((a+11*hh+22*l)/451),
+        month=Math.floor((hh+l-7*m+114)/31), day=((hh+l-7*m+114)%31)+1;
+  return new Date(Date.UTC(y, month-1, day));
+}
+const DAY=864e5;
+const addDays=(d,n)=>new Date(d.getTime()+n*DAY);
+function churchYear(y){
+  const easter=easterFor(y);
+  const adventSundays=()=>{               /* 4th Sunday before Christmas */
+    const xmas=new Date(Date.UTC(y,11,25));
+    let d=new Date(xmas); d.setUTCDate(d.getUTCDate()-((d.getUTCDay()||7)));
+    return addDays(d,-21);
+  };
+  return [
+    ['Ash Wednesday', addDays(easter,-46)],
+    ['Palm Sunday', addDays(easter,-7)],
+    ['Maundy Thursday', addDays(easter,-3)],
+    ['Good Friday', addDays(easter,-2)],
+    ['Easter Sunday', easter],
+    ['Ascension Day', addDays(easter,39)],
+    ['Pentecost', addDays(easter,49)],
+    ['Trinity Sunday', addDays(easter,56)],
+    ['Founder’s Day (Richard Allen)', new Date(Date.UTC(y,1,14))],
+    ['Black History Month begins', new Date(Date.UTC(y,1,1))],
+    ['Women’s Day / WMS emphasis', new Date(Date.UTC(y,2,8))],
+    ['Men’s Day / Sons of Allen', new Date(Date.UTC(y,9,11))],
+    ['Watch Night', new Date(Date.UTC(y,11,31))],
+    ['Advent begins', adventSundays()],
+    ['Christmas Day', new Date(Date.UTC(y,11,25))],
+    ['Epiphany', new Date(Date.UTC(y,0,6))],
+  ].sort((a,b)=>a[1]-b[1]);
+}
+function seasonOn(now){
+  const y=now.getUTCFullYear(), e=easterFor(y);
+  const ash=addDays(e,-46), pal=addDays(e,-7), pent=addDays(e,49);
+  const epiph=new Date(Date.UTC(y,0,6));
+  const xmas=new Date(Date.UTC(y,11,25));
+  let adv=new Date(xmas); adv.setUTCDate(adv.getUTCDate()-((adv.getUTCDay()||7))); adv=addDays(adv,-21);
+  if(now>=xmas) return ['Christmastide','#a97d10'];   /* check Christmas before Advent */
+  if(now>=adv) return ['Advent','#5b21b6'];
+  if(now<epiph) return ['Christmastide','#a97d10'];
+  if(now<ash) return ['Season after Epiphany','#2f7d4f'];
+  if(now<pal) return ['Lent','#5b21b6'];
+  if(now<e) return ['Holy Week','#8f2130'];
+  if(now.getTime()===pent.getTime()) return ['Pentecost','#8f2130'];
+  if(now<pent) return ['Eastertide','#a97d10'];
+  /* The AME Church keeps the Christian year; the long stretch after Pentecost
+     is named for Pentecost rather than "Ordinary Time". */
+  return ['Season after Pentecost','#2f7d4f'];
+}
+function loadCalendar(){
+  try{
+    const now=new Date();
+    const todayUTC=new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    const [season]=seasonOn(todayUTC);
+    const y=todayUTC.getUTCFullYear();
+    const days=churchYear(y).concat(churchYear(y+1));
+    const upcoming=days.filter(([,d])=>d>=todayUTC).slice(0,6);
+    const today=days.find(([,d])=>d.getTime()===todayUTC.getTime());
+    CAL.data={ season, today: today?today[0]:null, upcoming,
+      dateLabel: now.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'}) };
+    $('#cal-chip').hidden=false;
+    $('#cal-chip-text').innerHTML='<b>'+esc(season)+'</b>'+(today?' · '+esc(today[0]):'');
+    let html='<div id="cal-heb">'+esc(season)+'<small>'+esc(CAL.data.dateLabel)+'</small></div>';
+    if(today) html+='<h4>Today</h4><div class="cal-row"><span>'+esc(today[0])+'</span></div>';
+    html+='<h4>Ahead</h4>'+upcoming.map(([n,d])=>
+      '<div class="cal-row"><span>'+esc(n)+'</span><span>'+
+      d.toLocaleDateString(undefined,{month:'short', day:'numeric', timeZone:'UTC'})+'</span></div>').join('');
+    html+='<button class="cal-act" id="cal-ask">Ask about '+esc(today?today[0]:season)+'</button>';
+    $('#calendar').innerHTML=html;
+    $('#cal-ask').addEventListener('click', ()=>{
+      $('#calendar').classList.remove('open');
+      send('Teach me about '+(today?today[0]:season)+' — its meaning, how the AME Church observes it, and one thing to carry into this week.');
+    });
+  }catch(e){ /* the calendar is a bonus; never block the app */ }
+}
+$('#cal-chip').addEventListener('click', ()=>$('#calendar').classList.toggle('open'));
+document.addEventListener('click', e=>{
+  if(!e.target.closest('#calendar') && !e.target.closest('#cal-chip')) $('#calendar').classList.remove('open');
+});
+loadCalendar();
+
+/* ---------- G. Command palette ---------- */
+const pal=$('#palette'), palIn=$('#pal-in'), palList=$('#pal-list');
+let palItems=[], palSel=0;
+const COMMANDS=[
+  { k:'Go', label:'Toggle passage pane', run:toggleSource },
+  { k:'Go', label:'Open library', run:()=>openLib('threads') },
+  { k:'Go', label:'Saved passages', run:()=>openLib('sources') },
+  { k:'Go', label:'Notes', run:()=>openLib('notes') },
+  { k:'Go', label:'Study plans', run:()=>openLib('plans') },
+  { k:'Do', label:'Build a study plan', run:()=>{ openLib('plans'); setTimeout(buildPlan,120); } },
+  { k:'Do', label:'New thread', run:()=>{ chan(key()).history=[]; render(); } },
+  { k:'Do', label:'Export this conversation', run:exportThread },
+  { k:'Do', label:"Today in the church year", run:()=>$('#calendar').classList.add('open') },
+];
+function palOpen(){ pal.classList.add('open'); palIn.value=''; palFilter(''); palIn.focus(); }
+function palClose(){ pal.classList.remove('open'); }
+function palFilter(q){
+  q=q.trim().toLowerCase();
+  const out=[];
+  COMMANDS.forEach(c=>{ if(!q || c.label.toLowerCase().includes(q)) out.push({...c, sub:''}); });
+  if(q){
+    SUBJECTS.forEach(s=>{
+      if(out.length>60) return;
+      if(s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q))
+        out.push({ k:(TABS.find(r=>r.id===s.realm)||{label:''}).label, label:s.name, sub:s.cat,
+          run:()=>{ if(S.realm!==s.realm) setRealm(s.realm); selectSubject(s.id); } });
+    });
+    if(/\d/.test(q)) out.unshift({ k:'Text', label:'Open passage: '+palIn.value.trim(), sub:'Scripture',
+      run:()=>showSource(palIn.value.trim()) });
+    LIB.data.sources.forEach(s=>{
+      if(s.ref.toLowerCase().includes(q)) out.push({ k:'Saved', label:s.ref, sub:'passage', run:()=>showSource(s.ref) });
+    });
+  }
+  palItems=out.slice(0,70); palSel=0; palDraw();
+}
+function palDraw(){
+  palList.innerHTML = palItems.length ? palItems.map((it,i)=>
+    '<button class="pal-item'+(i===palSel?' sel':'')+'" data-i="'+i+'">'+
+    '<span class="k">'+esc(it.k)+'</span><span>'+esc(it.label)+'</span>'+
+    (it.sub?'<span class="sub2">'+esc(it.sub)+'</span>':'')+'</button>').join('')
+    : '<div class="lib-empty" style="padding:28px">Nothing matches</div>';
+  const sel=palList.querySelector('.sel'); sel && sel.scrollIntoView({block:'nearest'});
+}
+palIn.addEventListener('input', ()=>palFilter(palIn.value));
+palList.addEventListener('click', e=>{
+  const b=e.target.closest('[data-i]'); if(!b) return;
+  const it=palItems[+b.dataset.i]; palClose(); it && it.run();
+});
+pal.addEventListener('click', e=>{ if(e.target===pal) palClose(); });
+palIn.addEventListener('keydown', e=>{
+  if(e.key==='ArrowDown'){ e.preventDefault(); palSel=Math.min(palSel+1,palItems.length-1); palDraw(); }
+  else if(e.key==='ArrowUp'){ e.preventDefault(); palSel=Math.max(palSel-1,0); palDraw(); }
+  else if(e.key==='Enter'){ e.preventDefault(); const it=palItems[palSel]; palClose(); it && it.run(); }
+  else if(e.key==='Escape'){ palClose(); }
+});
+addEventListener('keydown', e=>{
+  if((e.metaKey||e.ctrlKey) && e.key==='\\'){ e.preventDefault(); toggleSource(); }
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); pal.classList.contains('open')?palClose():palOpen(); }
+  if(e.key==='Escape' && pal.classList.contains('open')) palClose();
+});
+$('#pal-btn').addEventListener('click', palOpen);
+
+/* ---------- H. Read aloud ---------- */
+let speaking=null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)) return toast('Read-aloud is not available in this browser');
+  if(speaking){ speechSynthesis.cancel(); const b=speaking; speaking=null; b.classList.remove('on');
+    if(b===btn) return; }
+  const u=new SpeechSynthesisUtterance(text.replace(/[#*_`>]/g,'').slice(0,6000));
+  u.rate=1.0; u.onend=()=>{ btn.classList.remove('on'); speaking=null; };
+  speaking=btn; btn.classList.add('on'); speechSynthesis.speak(u);
+}
+
+/* ---------- I. Export ---------- */
+function exportThread(){
+  const k=key(), h=chan(k).history;
+  if(!h.length) return toast('Nothing to export yet');
+  const s=S.active===null?null:SUBJECTS[S.active];
+  const title=s?s.name:(TABS.find(r=>r.id===S.realm)||{label:'AME Church'}).label;
+  let md='# '+title+'\n\n_The AME Church study console — '+new Date().toLocaleString()+'_\n\n';
+  h.forEach(m=>{
+    const body = typeof m.content==='string' ? m.content : (m.display||'[attachment]');
+    md += (m.role==='user' ? '## Question\n\n' : '## Answer\n\n') + body + '\n\n';
+  });
+  const blob=new Blob([md],{type:'text/markdown'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=title.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.md';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('Exported as markdown');
+}
+$('#export-btn').addEventListener('click', exportThread);
+
+/* ---------- J. Wire the new UI into the existing render path ---------- */
+const _addMsg = addMsg;
+addMsg = function(cls, text, subject){
+  const el=_addMsg(cls, text, subject);
+  if(cls==='ai'){
+    el.innerHTML = (subject?'<span class="subtag">'+subject+'</span>':'') + linkCitations(md(text));
+    const old=el.querySelector('.copy'); old && old.remove();
+    const tools=document.createElement('div'); tools.className='mtools';
+    const mk=(label,fn)=>{ const b=document.createElement('button'); b.className='mtool'; b.textContent=label;
+      b.addEventListener('click',()=>fn(b)); return b; };
+    tools.appendChild(mk('Copy', b=>{ navigator.clipboard && navigator.clipboard.writeText(text).then(()=>{
+      b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1200); }); }));
+    tools.appendChild(mk('Listen', b=>speak(text,b)));
+    el.appendChild(tools);
+  }
+  return el;
+};
+
+/* ============================================================
+   v3 — the smart layer
+   theme & density · workspace home · follow-ups · selection
+   actions · reading progress · auto-titles · restore
+   ============================================================ */
+
+/* ---------- 1. Preferences ---------- */
+const PREF = {
+  key:'ame.church.prefs',
+  d:{ theme:'auto', density:'comfortable', read:'normal', realm:null, subject:null },
+  load(){ try{ Object.assign(this.d, JSON.parse(localStorage.getItem(this.key)||'{}')); }catch(e){} },
+  save(){ try{ localStorage.setItem(this.key, JSON.stringify(this.d)); }catch(e){} },
+  apply(){
+    const root=document.documentElement;
+    const dark = this.d.theme==='dark' ||
+      (this.d.theme==='auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark?'dark':'light');
+    root.setAttribute('data-density', this.d.density);
+    root.setAttribute('data-read', this.d.read);
+    const tc=document.querySelector('meta[name="theme-color"]');
+    if(tc) tc.setAttribute('content', dark?'#0e0819':'#faf8fd');
+    $$('#settings .seg').forEach(seg=>{
+      const k=seg.dataset.pref;
+      seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===this.d[k]));
+    });
+  },
+  set(k,v){ this.d[k]=v; this.save(); this.apply(); }
+};
+PREF.load(); PREF.apply();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ if(PREF.d.theme==='auto') PREF.apply(); });
+
+$('#set-btn').addEventListener('click', e=>{ e.stopPropagation();
+  $('#settings').classList.toggle('open'); $('#calendar').classList.remove('open'); PREF.apply(); });
+document.addEventListener('click', e=>{
+  if(!e.target.closest('#settings') && !e.target.closest('#set-btn')) $('#settings').classList.remove('open');
+});
+$$('#settings .seg').forEach(seg=>seg.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(b) PREF.set(seg.dataset.pref, b.dataset.v);
+}));
+
+/* ---------- 2. Workspace home (shown when a thread is empty) ---------- */
+function homeHTML(){
+  const s=S.active===null?null:SUBJECTS[S.active];
+  const realm=TABS.find(r=>r.id===S.realm)||{label:''};
+  const par=CAL.data ? (CAL.data.today || CAL.data.season) : null;
+  const lastThread=(LIB.data.threads||[])[0];
+  const cards=[];
+  if(par) cards.push({k:'The season', b:par, s:'Ask what this season asks of us', act:'season'});
+  if(CAL.data) cards.push({k:'Today', b:CAL.data.dateLabel||'', s:(CAL.data.upcoming[0]||['',''])[0]
+    ? 'Next: '+CAL.data.upcoming[0][0] : 'Open the church calendar', act:'calendar'});
+  if(lastThread && lastThread.key!==key()) cards.push({k:'Continue', b:lastThread.title,
+    s:lastThread.n+' messages · pick up where you left off', act:'resume'});
+  cards.push({k:'Study', b:'Build a plan', s:'A seven-day path through '+(s?s.name:realm.label), act:'plan'});
+  cards.push({k:'Text', b:'Open a passage', s:'John 3:16 · Psalm 23 · Romans 8', act:'source'});
+  cards.push({k:'Search', b:'Find anything', s:'every subject, saved passages, commands · ⌘K', act:'palette'});
+  return '<div id="home">'+
+    '<div class="hero"><div class="mark">'+
+    '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">'+
+    '<circle cx="32" cy="32" r="27" opacity=".3"/>'+
+    '<circle cx="32" cy="32" r="20" stroke-dasharray="2.5 5.5" opacity=".45" stroke-width="1.4"/>'+
+    '<path d="M32 12 V42"/><path d="M20 23 H44"/>'+
+    '<path d="M21 49 h22" stroke-width="3"/></svg></div>'+
+    '<h2>'+esc(s?s.name:realm.label)+'</h2>'+
+    '<p>'+esc(s?('Ask anything about '+s.name+'. Every Scripture the Guide cites opens in the passage pane beside you.')
+              :('Choose a subject on the left, or ask anything about '+REALM_TOPIC[S.realm]+'.'))+'</p></div>'+
+    '<div class="cards">'+cards.map(c=>
+      '<button class="hcard" data-act="'+c.act+'"><span class="k">'+esc(c.k)+'</span>'+
+      '<b>'+esc(c.b)+'</b><span>'+esc(c.s)+'</span></button>').join('')+'</div></div>';
+}
+function wireHome(){
+  msgCol.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click', ()=>{
+    const a=b.dataset.act;
+    if(a==='season'){ send('What does '+(CAL.data.today||CAL.data.season)+' mean, and how does the AME Church keep it?'); }
+    else if(a==='calendar') $('#calendar').classList.add('open');
+    else if(a==='resume'){ const t=LIB.data.threads[0]; chan(t.key).history=t.history.slice(); render(); }
+    else if(a==='plan'){ openLib('plans'); setTimeout(buildPlan,150); }
+    else if(a==='source'){ openSource(); srcIn.focus(); }
+    else if(a==='palette') palOpen();
+  }));
+}
+
+/* ---------- 3. Follow-up suggestions ---------- */
+async function suggestFollowups(el, answer){
+  if(!el || !el.isConnected) return;
+  const s=S.active===null?null:SUBJECTS[S.active];
+  const topic=s?s.name:REALM_TOPIC[S.realm];
+  try{
+    const sys='You propose what a learner would naturally want to ask next. Given an answer about '+topic+
+      ', output exactly 3 short follow-up questions, one per line, no numbering, no punctuation before them, '+
+      'each under 11 words, each opening a genuinely different direction. Output only the three lines.';
+    const r=await streamOnce(sys,[{role:'user',content:answer.slice(0,3000)}],
+      new AbortController().signal, ()=>{}, 200, false);
+    const qs=r.text.split('\n').map(l=>l.replace(/^[-*\d.)\s]+/,'').trim())
+      .filter(l=>l.length>6 && l.length<110).slice(0,3);
+    if(!qs.length || !el.isConnected) return;
+    const wrap=document.createElement('div'); wrap.className='followups';
+    wrap.innerHTML='<span class="fu-label">Where to go next</span>';
+    qs.forEach(q=>{ const b=document.createElement('button'); b.className='fu'; b.textContent=q;
+      b.addEventListener('click',()=>send(q)); wrap.appendChild(b); });
+    el.appendChild(wrap);
+  }catch(e){ /* suggestions are a bonus */ }
+}
+
+/* ---------- 4. Selection actions ---------- */
+const selAct=$('#selact');
+function hideSel(){ selAct.classList.remove('on'); }
+document.addEventListener('selectionchange', ()=>{
+  const sel=document.getSelection();
+  if(!sel || sel.isCollapsed){ hideSel(); return; }
+  const txt=sel.toString().trim();
+  const node=sel.anchorNode && sel.anchorNode.parentElement;
+  if(!txt || txt.length<2 || txt.length>220 || !node || !node.closest('#feed, #src-body')){ hideSel(); return; }
+  const r=sel.getRangeAt(0).getBoundingClientRect();
+  if(!r.width && !r.height){ hideSel(); return; }
+  selAct.dataset.text=txt;
+  selAct.classList.add('on');
+  const w=selAct.offsetWidth||210;
+  selAct.style.left=Math.max(8, Math.min(innerWidth-w-8, r.left+r.width/2-w/2))+'px';
+  selAct.style.top=Math.max(8, r.top-46)+'px';
+});
+addEventListener('scroll', hideSel, true);
+selAct.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const t=selAct.dataset.text||''; hideSel(); getSelection().removeAllRanges();
+  if(b.dataset.a==='explain') send('Explain this, in the context we are discussing: “'+t+'”');
+  else if(b.dataset.a==='source') showSource(t);
+  else if(b.dataset.a==='deeper') send('Go deeper on this specifically: “'+t+'” — sources, machloket, and why it matters.');
+});
+
+/* ---------- 5. Reading progress + jump to latest ---------- */
+const readbar=$('#readbar'), jump=$('#jump');
+feed.addEventListener('scroll', ()=>{
+  const max=feed.scrollHeight-feed.clientHeight;
+  if(max>240){ readbar.classList.add('on'); readbar.style.transform='scaleX('+(feed.scrollTop/max)+')'; }
+  else readbar.classList.remove('on');
+  jump.classList.toggle('on', max-feed.scrollTop > 260);
+}, {passive:true});
+jump.addEventListener('click', ()=>{
+  if(feed.scrollTo) feed.scrollTo({top:feed.scrollHeight, behavior:'smooth'});
+  else feed.scrollTop=feed.scrollHeight;
+});
+
+/* ---------- 6. Smarter thread titles ---------- */
+async function autoTitle(k){
+  const c=chan(k); if(c.title || c.history.length<2) return;
+  const first=c.history.find(m=>m.role==='user');
+  if(!first) return;
+  const q = typeof first.content==='string' ? first.content : (first.display||'');
+  try{
+    const r=await streamOnce('Title this study conversation in 2–5 words. Output only the title, no quotes.',
+      [{role:'user',content:q.slice(0,600)}], new AbortController().signal, ()=>{}, 40, false);
+    const t=r.text.trim().replace(/^["“]|["”.]$/g,'').slice(0,60);
+    if(t){ c.title=t; persist(); }
+  }catch(e){}
+}
+
+/* ---------- 7. Restore — folded into BOOT ---------- */
+
+/* ---------- 8. Shortcut help ---------- */
+addEventListener('keydown', e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea') return;
+  if(e.key==='?'){ e.preventDefault(); $('#settings').classList.add('open'); }
+});
+
+/* ============================================================
+   BOOT — runs last, once every module above exists.
+   (Everything here used to run before CAL / LIB / PREF were
+   declared, which threw a TDZ error and killed the rest.)
+   ============================================================ */
+(function BOOT(){
+  try{
+    const d = (typeof PREF!=='undefined' && PREF.d) || {};
+    if(d.realm && REALMS.some(r=>r.id===d.realm) && d.realm!==S.realm) setRealm(d.realm);
+    if(d.subject!=null && SUBJECTS[d.subject] && SUBJECTS[d.subject].realm===S.realm)
+      selectSubject(d.subject, true);
+    else
+      selectSubject(S.active, true);
+  }catch(err){
+    console.warn('restore skipped:', err);
+    try{ selectSubject(null, true); }catch(e){}
+  }
+  try{ groups.classList.remove('swap'); }catch(e){}
+  document.body.classList.add('boot');
+  setTimeout(()=>document.body.classList.remove('boot'), 1800);
+})();
+</script>
+</body>
+</html>

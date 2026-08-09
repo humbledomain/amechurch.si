@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+  <defs>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2ecfa"/></linearGradient>
+    <radialGradient id="b2" cx="0.5" cy="0.40" r="0.6">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#e6dcf8" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#e6dcf8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bm2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#4c1690"/></linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#s2)"/>
+  <circle cx="600" cy="480" r="560" fill="url(#b2)"/>
+  <circle cx="600" cy="480" r="330" fill="none" stroke="#a97d10" stroke-width="4"
+          stroke-dasharray="11 24" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="600" cy="480" r="272" fill="#ffffff" opacity="0.94"/>
+  <circle cx="600" cy="480" r="272" fill="none" stroke="#a97d10" stroke-width="12"/>
+  <path d="M600 300 V620 M480 396 H720" stroke="url(#bm2)" stroke-width="44" stroke-linecap="round" fill="none"/>
+  <rect x="492" y="664" width="216" height="24" rx="12" fill="#a97d10"/>
+  <text x="600" y="900" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-weight="bold" font-size="82" fill="#0f172a">The AME Church</text>
+  <rect x="390" y="936" width="420" height="4" rx="2" fill="#5b21b6" opacity="0.5"/>
+  <text x="600" y="996" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="32" fill="#4a5468">African Methodist Episcopal</text>
+  <text x="600" y="1052" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="24" font-style="italic" fill="#7c8798">God our Father · Christ our Redeemer</text>
+</svg>

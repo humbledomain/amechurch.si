@@ -1,0 +1,20 @@
+{
+  "name": "The AME Church — faith, history & the Discipline",
+  "short_name": "AME Church",
+  "description": "A study console for the African Methodist Episcopal Church — faith, history, the Book of Discipline, worship, ministry and daily life.",
+  "id": "/", "start_url": "/", "scope": "/",
+  "display": "standalone", "orientation": "any",
+  "theme_color": "#faf9fd", "background_color": "#faf9fd",
+  "categories": ["education", "books", "lifestyle"],
+  "icons": [
+    { "src": "/assets/icon-128.png",  "sizes": "128x128",  "type": "image/png" },
+    { "src": "/assets/icon-144.png",  "sizes": "144x144",  "type": "image/png" },
+    { "src": "/assets/icon-192.png",  "sizes": "192x192",  "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-256.png",  "sizes": "256x256",  "type": "image/png" },
+    { "src": "/assets/icon-384.png",  "sizes": "384x384",  "type": "image/png" },
+    { "src": "/assets/icon-512.png",  "sizes": "512x512",  "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-1024.png", "sizes": "1024x1024","type": "image/png" },
+    { "src": "/assets/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
